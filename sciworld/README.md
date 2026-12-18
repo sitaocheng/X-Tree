@@ -36,6 +36,7 @@ SCALE=1.5b FOLD=g01 MODEL_PATH=$OUTPUT_DIR/sft_1.5b/hf bash sciworld/scripts/run
 # 5. Evaluate (greedy, 30 actions, SR = score 100); FOLDS="2" for a g2 run
 CKPT=$OUTPUT_DIR/xtree_1.5b_g01_s0/global_step_100/actor MODEL_PATH=$OUTPUT_DIR/sft_1.5b/hf \
   OUTPUT_DIR=$OUTPUT_DIR/eval_xtree_1.5b FOLDS="0 1" bash sciworld/eval/run_eval.sh
+#    a merged model, e.g. from the Hugging Face Hub, needs only HF_MODEL in place of CKPT and MODEL_PATH
 ```
 
 `data/xtree_tree.json` and `data/bank/` are the tree and bank used in the paper. Re-rendering
