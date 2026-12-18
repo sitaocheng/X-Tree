@@ -1,0 +1,5798 @@
+{
+  "method": "xtree",
+  "meta": {
+    "n_trajectories": 1824,
+    "n_successful_trajectories": 1016,
+    "family_counts": {
+      "beauty": 410,
+      "electronics": 332,
+      "fashion": 509,
+      "garden": 310,
+      "grocery": 263
+    },
+    "success_family_counts": {
+      "beauty": 252,
+      "electronics": 199,
+      "fashion": 263,
+      "garden": 157,
+      "grocery": 145
+    },
+    "trajectory_selection": {},
+    "method_config": {
+      "max_skills": 60,
+      "min_frequency": 5,
+      "mdl_lambda": 0.5,
+      "max_skill_len": 8,
+      "min_families": 1,
+      "min_success_rate": 0.0
+    },
+    "alphabet_size": 17,
+    "canonicalize": {
+      "label_max_tokens": 3
+    },
+    "miner": {
+      "max_skills": 60,
+      "min_frequency": 5,
+      "mdl_lambda": 0.5,
+      "max_skill_len": 8,
+      "min_families": 1,
+      "min_success_rate": 0.0
+    },
+    "merge_log": [
+      {
+        "step": 1,
+        "new_id": "S0",
+        "left": "search<query>",
+        "right": "click<item>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>"
+        ],
+        "freq": 1770,
+        "succ_rate": 0.5655,
+        "score": 2002.0,
+        "dl_gain": 1768.0,
+        "level": 1,
+        "n_families": 5
+      },
+      {
+        "step": 2,
+        "new_id": "S1",
+        "left": "S0",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<buy>"
+        ],
+        "freq": 741,
+        "succ_rate": 0.5668,
+        "score": 1260.0,
+        "dl_gain": 738.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 3,
+        "new_id": "S2",
+        "left": "S0",
+        "right": "click<option>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>"
+        ],
+        "freq": 528,
+        "succ_rate": 0.4678,
+        "score": 741.0,
+        "dl_gain": 525.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 4,
+        "new_id": "S3",
+        "left": "S2",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 337,
+        "succ_rate": 0.4421,
+        "score": 596.0,
+        "dl_gain": 334.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 5,
+        "new_id": "S4",
+        "left": "S0",
+        "right": "click<option-size>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>"
+        ],
+        "freq": 262,
+        "succ_rate": 0.5878,
+        "score": 462.0,
+        "dl_gain": 259.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 6,
+        "new_id": "S5",
+        "left": "S0",
+        "right": "click<option-color>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-color>"
+        ],
+        "freq": 165,
+        "succ_rate": 0.703,
+        "score": 348.0,
+        "dl_gain": 162.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 7,
+        "new_id": "S6",
+        "left": "S4",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<buy>"
+        ],
+        "freq": 165,
+        "succ_rate": 0.5212,
+        "score": 344.0,
+        "dl_gain": 162.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 8,
+        "new_id": "S7",
+        "left": "S5",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-color>",
+          "click<buy>"
+        ],
+        "freq": 94,
+        "succ_rate": 0.8085,
+        "score": 304.0,
+        "dl_gain": 91.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 9,
+        "new_id": "S8",
+        "left": "click<option>",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 247,
+        "succ_rate": 0.498,
+        "score": 246.0,
+        "dl_gain": 245.0,
+        "level": 1,
+        "n_families": 5
+      },
+      {
+        "step": 10,
+        "new_id": "S9",
+        "left": "S2",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 100,
+        "succ_rate": 0.43,
+        "score": 215.0,
+        "dl_gain": 96.5,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 11,
+        "new_id": "S10",
+        "left": "click<option-size>",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "click<option-size>",
+          "click<buy>"
+        ],
+        "freq": 113,
+        "succ_rate": 0.6372,
+        "score": 144.0,
+        "dl_gain": 111.0,
+        "level": 1,
+        "n_families": 5
+      },
+      {
+        "step": 12,
+        "new_id": "S11",
+        "left": "S2",
+        "right": "S10",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option-size>",
+          "click<buy>"
+        ],
+        "freq": 53,
+        "succ_rate": 0.5849,
+        "score": 155.0,
+        "dl_gain": 49.5,
+        "level": 3,
+        "n_families": 4
+      },
+      {
+        "step": 13,
+        "new_id": "S12",
+        "left": "S4",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 49,
+        "succ_rate": 0.551,
+        "score": 135.0,
+        "dl_gain": 45.5,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 14,
+        "new_id": "S13",
+        "left": "S4",
+        "right": "click<option-color>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option-color>"
+        ],
+        "freq": 25,
+        "succ_rate": 0.92,
+        "score": 92.0,
+        "dl_gain": 22.0,
+        "level": 3,
+        "n_families": 4
+      },
+      {
+        "step": 15,
+        "new_id": "S14",
+        "left": "S13",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option-color>",
+          "click<buy>"
+        ],
+        "freq": 25,
+        "succ_rate": 0.92,
+        "score": 115.0,
+        "dl_gain": 21.5,
+        "level": 4,
+        "n_families": 4
+      },
+      {
+        "step": 16,
+        "new_id": "S15",
+        "left": "S5",
+        "right": "S10",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-color>",
+          "click<option-size>",
+          "click<buy>"
+        ],
+        "freq": 33,
+        "succ_rate": 0.5455,
+        "score": 90.0,
+        "dl_gain": 29.5,
+        "level": 3,
+        "n_families": 4
+      },
+      {
+        "step": 17,
+        "new_id": "S16",
+        "left": "S0",
+        "right": "click<option-flavor-name>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-flavor-name>"
+        ],
+        "freq": 31,
+        "succ_rate": 0.9677,
+        "score": 90.0,
+        "dl_gain": 28.5,
+        "level": 2,
+        "n_families": 1
+      },
+      {
+        "step": 18,
+        "new_id": "S17",
+        "left": "S5",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-color>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 27,
+        "succ_rate": 0.5556,
+        "score": 75.0,
+        "dl_gain": 23.5,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 19,
+        "new_id": "S18",
+        "left": "S16",
+        "right": "S10",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-flavor-name>",
+          "click<option-size>",
+          "click<buy>"
+        ],
+        "freq": 10,
+        "succ_rate": 1.0,
+        "score": 50.0,
+        "dl_gain": 6.5,
+        "level": 3,
+        "n_families": 1
+      },
+      {
+        "step": 20,
+        "new_id": "S19",
+        "left": "S16",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-flavor-name>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 9,
+        "succ_rate": 1.0,
+        "score": 45.0,
+        "dl_gain": 5.5,
+        "level": 3,
+        "n_families": 1
+      },
+      {
+        "step": 21,
+        "new_id": "S20",
+        "left": "S16",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-flavor-name>",
+          "click<buy>"
+        ],
+        "freq": 11,
+        "succ_rate": 0.9091,
+        "score": 40.0,
+        "dl_gain": 8.0,
+        "level": 3,
+        "n_families": 1
+      },
+      {
+        "step": 22,
+        "new_id": "S21",
+        "left": "S2",
+        "right": "click<option-color>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option-color>"
+        ],
+        "freq": 11,
+        "succ_rate": 0.9091,
+        "score": 40.0,
+        "dl_gain": 8.0,
+        "level": 3,
+        "n_families": 4
+      },
+      {
+        "step": 23,
+        "new_id": "S22",
+        "left": "S21",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option-color>",
+          "click<buy>"
+        ],
+        "freq": 10,
+        "succ_rate": 0.9,
+        "score": 45.0,
+        "dl_gain": 6.5,
+        "level": 4,
+        "n_families": 4
+      },
+      {
+        "step": 24,
+        "new_id": "S23",
+        "left": "S4",
+        "right": "click<option-flavor-name>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option-flavor-name>"
+        ],
+        "freq": 8,
+        "succ_rate": 1.0,
+        "score": 32.0,
+        "dl_gain": 5.0,
+        "level": 3,
+        "n_families": 1
+      },
+      {
+        "step": 25,
+        "new_id": "S24",
+        "left": "S23",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option-flavor-name>",
+          "click<buy>"
+        ],
+        "freq": 7,
+        "succ_rate": 1.0,
+        "score": 35.0,
+        "dl_gain": 3.5,
+        "level": 4,
+        "n_families": 1
+      },
+      {
+        "step": 26,
+        "new_id": "S25",
+        "left": "search<query>",
+        "right": "click<next>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>"
+        ],
+        "freq": 54,
+        "succ_rate": 0.2778,
+        "score": 30.0,
+        "dl_gain": 52.0,
+        "level": 1,
+        "n_families": 5
+      },
+      {
+        "step": 27,
+        "new_id": "S26",
+        "left": "S0",
+        "right": "click<option-style>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-style>"
+        ],
+        "freq": 13,
+        "succ_rate": 0.7692,
+        "score": 30.0,
+        "dl_gain": 10.5,
+        "level": 2,
+        "n_families": 4
+      },
+      {
+        "step": 28,
+        "new_id": "S27",
+        "left": "S2",
+        "right": "click<option>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option>"
+        ],
+        "freq": 17,
+        "succ_rate": 0.4118,
+        "score": 28.0,
+        "dl_gain": 14.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 29,
+        "new_id": "S28",
+        "left": "S27",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option>",
+          "click<option>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 14,
+        "succ_rate": 0.3571,
+        "score": 30.0,
+        "dl_gain": 10.0,
+        "level": 4,
+        "n_families": 5
+      },
+      {
+        "step": 30,
+        "new_id": "S29",
+        "left": "S25",
+        "right": "click<item>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<item>"
+        ],
+        "freq": 32,
+        "succ_rate": 0.25,
+        "score": 24.0,
+        "dl_gain": 29.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 31,
+        "new_id": "S30",
+        "left": "S25",
+        "right": "click<next>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<next>"
+        ],
+        "freq": 22,
+        "succ_rate": 0.3182,
+        "score": 21.0,
+        "dl_gain": 19.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 32,
+        "new_id": "S31",
+        "left": "S0",
+        "right": "click<option-scent>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-scent>"
+        ],
+        "freq": 8,
+        "succ_rate": 0.875,
+        "score": 21.0,
+        "dl_gain": 5.5,
+        "level": 2,
+        "n_families": 2
+      },
+      {
+        "step": 33,
+        "new_id": "S32",
+        "left": "S26",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-style>",
+          "click<buy>"
+        ],
+        "freq": 5,
+        "succ_rate": 1.0,
+        "score": 20.0,
+        "dl_gain": 2.0,
+        "level": 3,
+        "n_families": 3
+      },
+      {
+        "step": 34,
+        "new_id": "S33",
+        "left": "click<option-size>",
+        "right": "S8",
+        "primitive_keys": [
+          "click<option-size>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 11,
+        "succ_rate": 0.5455,
+        "score": 18.0,
+        "dl_gain": 8.5,
+        "level": 2,
+        "n_families": 3
+      },
+      {
+        "step": 35,
+        "new_id": "S34",
+        "left": "click<option-color>",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "click<option-color>",
+          "click<buy>"
+        ],
+        "freq": 10,
+        "succ_rate": 0.9,
+        "score": 18.0,
+        "dl_gain": 8.0,
+        "level": 1,
+        "n_families": 4
+      },
+      {
+        "step": 36,
+        "new_id": "S35",
+        "left": "click<option-color>",
+        "right": "S8",
+        "primitive_keys": [
+          "click<option-color>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 7,
+        "succ_rate": 0.8571,
+        "score": 18.0,
+        "dl_gain": 4.5,
+        "level": 2,
+        "n_families": 2
+      },
+      {
+        "step": 37,
+        "new_id": "S36",
+        "left": "S30",
+        "right": "click<item>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<next>",
+          "click<item>"
+        ],
+        "freq": 10,
+        "succ_rate": 0.4,
+        "score": 16.0,
+        "dl_gain": 7.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 38,
+        "new_id": "S37",
+        "left": "S4",
+        "right": "click<option>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-size>",
+          "click<option>"
+        ],
+        "freq": 7,
+        "succ_rate": 0.5714,
+        "score": 16.0,
+        "dl_gain": 4.0,
+        "level": 3,
+        "n_families": 3
+      },
+      {
+        "step": 39,
+        "new_id": "S38",
+        "left": "S31",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-scent>",
+          "click<buy>"
+        ],
+        "freq": 5,
+        "succ_rate": 0.8,
+        "score": 16.0,
+        "dl_gain": 2.0,
+        "level": 3,
+        "n_families": 1
+      },
+      {
+        "step": 40,
+        "new_id": "S39",
+        "left": "S0",
+        "right": "click<option-fit-type>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-fit-type>"
+        ],
+        "freq": 6,
+        "succ_rate": 0.8333,
+        "score": 15.0,
+        "dl_gain": 3.5,
+        "level": 2,
+        "n_families": 1
+      },
+      {
+        "step": 41,
+        "new_id": "S40",
+        "left": "S30",
+        "right": "click<next>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<next>",
+          "click<next>"
+        ],
+        "freq": 12,
+        "succ_rate": 0.25,
+        "score": 12.0,
+        "dl_gain": 9.0,
+        "level": 3,
+        "n_families": 4
+      },
+      {
+        "step": 42,
+        "new_id": "S41",
+        "left": "S40",
+        "right": "click<item>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<next>",
+          "click<next>",
+          "click<item>"
+        ],
+        "freq": 10,
+        "succ_rate": 0.3,
+        "score": 15.0,
+        "dl_gain": 6.5,
+        "level": 4,
+        "n_families": 4
+      },
+      {
+        "step": 43,
+        "new_id": "S42",
+        "left": "click<option>",
+        "right": "S8",
+        "primitive_keys": [
+          "click<option>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 10,
+        "succ_rate": 0.4,
+        "score": 12.0,
+        "dl_gain": 7.5,
+        "level": 2,
+        "n_families": 5
+      },
+      {
+        "step": 44,
+        "new_id": "S43",
+        "left": "click<item>",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "click<item>",
+          "click<buy>"
+        ],
+        "freq": 11,
+        "succ_rate": 0.4545,
+        "score": 10.0,
+        "dl_gain": 9.0,
+        "level": 1,
+        "n_families": 4
+      },
+      {
+        "step": 45,
+        "new_id": "S44",
+        "left": "click<option-flavor>",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "click<option-flavor>",
+          "click<buy>"
+        ],
+        "freq": 5,
+        "succ_rate": 1.0,
+        "score": 10.0,
+        "dl_gain": 3.0,
+        "level": 1,
+        "n_families": 1
+      },
+      {
+        "step": 46,
+        "new_id": "S45",
+        "left": "S0",
+        "right": "click<option-pattern-name>",
+        "primitive_keys": [
+          "search<query>",
+          "click<item>",
+          "click<option-pattern-name>"
+        ],
+        "freq": 5,
+        "succ_rate": 0.6,
+        "score": 9.0,
+        "dl_gain": 2.5,
+        "level": 2,
+        "n_families": 2
+      },
+      {
+        "step": 47,
+        "new_id": "S46",
+        "left": "S29",
+        "right": "click<buy>",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<item>",
+          "click<buy>"
+        ],
+        "freq": 14,
+        "succ_rate": 0.1429,
+        "score": 8.0,
+        "dl_gain": 11.0,
+        "level": 3,
+        "n_families": 5
+      },
+      {
+        "step": 48,
+        "new_id": "S47",
+        "left": "S29",
+        "right": "S8",
+        "primitive_keys": [
+          "search<query>",
+          "click<next>",
+          "click<item>",
+          "click<option>",
+          "click<buy>"
+        ],
+        "freq": 5,
+        "succ_rate": 0.2,
+        "score": 5.0,
+        "dl_gain": 1.5,
+        "level": 3,
+        "n_families": 4
+      }
+    ]
+  },
+  "n_skills": 48,
+  "skills": [
+    {
+      "skill_id": "S0",
+      "name": "L1_00_search_query__click_item",
+      "purpose": "Search the query, then click the item  [params: x, x_1]",
+      "level": 1,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>"
+      ],
+      "occurrences": 1770,
+      "succ_rate": 0.5655367231638418,
+      "per_family_succ": {
+        "beauty": 0.625,
+        "grocery": 0.5697211155378487,
+        "electronics": 0.6085626911314985,
+        "fashion": 0.5223577235772358,
+        "garden": 0.5066666666666667
+      },
+      "per_family_solo": {
+        "beauty": 0.0,
+        "grocery": 0.0,
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "laundry bag",
+            "mesh laundry bags",
+            "travel laundry bag"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b093k5jk25",
+            "b09qqp3356",
+            "b07b6dvg41"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S1",
+      "name": "L2_01_search_query__click_item__click_buy",
+      "purpose": "Search the query, then click the item, then click the buy  [params: x, x_1]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<buy>"
+      ],
+      "occurrences": 741,
+      "succ_rate": 0.5668016194331984,
+      "per_family_succ": {
+        "beauty": 0.5799086757990868,
+        "electronics": 0.6262626262626263,
+        "grocery": 0.46153846153846156,
+        "garden": 0.4444444444444444,
+        "fashion": 0.6767676767676768
+      },
+      "per_family_solo": {
+        "beauty": 1.0,
+        "electronics": 1.0,
+        "grocery": 1.0,
+        "garden": 1.0,
+        "fashion": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "laundry bag",
+            "mesh laundry bags",
+            "travel laundry bag"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b093k5jk25",
+            "b07b6dvg41",
+            "b08ywkvnlt"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S2",
+      "name": "L2_02_search_query__click_item__click_option",
+      "purpose": "Search the query, then click the item, then pick the option  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>"
+      ],
+      "occurrences": 528,
+      "succ_rate": 0.4678030303030303,
+      "per_family_succ": {
+        "grocery": 0.38333333333333336,
+        "electronics": 0.5,
+        "fashion": 0.46540880503144655,
+        "garden": 0.40336134453781514,
+        "beauty": 0.5648148148148148
+      },
+      "per_family_solo": {
+        "grocery": 0.0,
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "anti perspirant",
+            "blue toothbrush sensitive teeth",
+            "women's square toe sandals non-slip beige high heels"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b08qsnm69h",
+            "b08d74skt2",
+            "b09shrv5jw"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "blue",
+            "4-light"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S3",
+      "name": "L3_03_search_query__click_item__click_option__click_buy",
+      "purpose": "Search the query, then click the item, then pick the option, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 337,
+      "succ_rate": 0.4421364985163205,
+      "per_family_succ": {
+        "electronics": 0.48333333333333334,
+        "beauty": 0.5824175824175825,
+        "grocery": 0.3409090909090909,
+        "garden": 0.4074074074074074,
+        "fashion": 0.3114754098360656
+      },
+      "per_family_solo": {
+        "electronics": 1.0,
+        "beauty": 1.0,
+        "grocery": 1.0,
+        "garden": 1.0,
+        "fashion": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "blue toothbrush sensitive teeth",
+            "gluten free barbecue chips 1.23 ounce",
+            "gold plated high speed 75 foot hdmi cable"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b08d74skt2",
+            "b09shrv5jw",
+            "b08qsnm69h"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "4-light",
+            "10ml 4pc",
+            "black"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S4",
+      "name": "L2_04_search_query__click_item__click_option-size",
+      "purpose": "Search the query, then click the item, then click the option-size  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>"
+      ],
+      "occurrences": 262,
+      "succ_rate": 0.5877862595419847,
+      "per_family_succ": {
+        "beauty": 0.8571428571428571,
+        "fashion": 0.4682080924855491,
+        "electronics": 0.7272727272727273,
+        "grocery": 0.8387096774193549,
+        "garden": 0.8076923076923077
+      },
+      "per_family_solo": {
+        "beauty": 0.0,
+        "fashion": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "garden": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "sandals ankle straps moonstone size 6.5",
+            "extra large high waist leggings hand washable fleece lined",
+            "pink size 5 high heel shoe with a rubber sole"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09qqp3356",
+            "b09krlgsc5",
+            "b09nd8p2qr"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "xx-large"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S5",
+      "name": "L2_05_search_query__click_item__click_option-color",
+      "purpose": "Search the query, then click the item, then click the option-color  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-color>"
+      ],
+      "occurrences": 165,
+      "succ_rate": 0.703030303030303,
+      "per_family_succ": {
+        "garden": 0.7631578947368421,
+        "electronics": 0.7272727272727273,
+        "beauty": 0.8378378378378378,
+        "fashion": 0.5454545454545454,
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "electronics": 0.0,
+        "beauty": 0.0,
+        "fashion": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "classic fit dark heather fish aquarium t-shirt size 2t for men",
+            "blue medium sized shorts with elastic waist",
+            "grey sectional sofa"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09qcp4579",
+            "b07jvvdj6l",
+            "b09p39qn2w"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S6",
+      "name": "L3_06_search_query__click_item__click_option-size__click_buy",
+      "purpose": "Search the query, then click the item, then click the option-size, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<buy>"
+      ],
+      "occurrences": 165,
+      "succ_rate": 0.5212121212121212,
+      "per_family_succ": {
+        "beauty": 1.0,
+        "grocery": 0.75,
+        "garden": 0.75,
+        "fashion": 0.4365079365079365,
+        "electronics": 0.0
+      },
+      "per_family_solo": {
+        "beauty": 1.0,
+        "grocery": 1.0,
+        "garden": 1.0,
+        "fashion": 1.0,
+        "electronics": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "sandals ankle straps moonstone size 6.5",
+            "extra large high waist leggings hand washable fleece lined",
+            "ladies shoes high heel open toed size 7.5"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09qqp3356",
+            "b09krlgsc5",
+            "b09nd8p2qr"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "xx-large"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S7",
+      "name": "L3_07_search_query__click_item__click_option-color__click_buy",
+      "purpose": "Search the query, then click the item, then click the option-color, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-color>",
+        "click<buy>"
+      ],
+      "occurrences": 94,
+      "succ_rate": 0.8085106382978723,
+      "per_family_succ": {
+        "garden": 0.8636363636363636,
+        "electronics": 0.7391304347826086,
+        "beauty": 0.8387096774193549,
+        "fashion": 0.7647058823529411,
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "garden": 1.0,
+        "electronics": 1.0,
+        "beauty": 1.0,
+        "fashion": 1.0,
+        "grocery": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "grey sectional sofa",
+            "black fast wireless universal charging stand",
+            "white bluetooth speaker stereo sound"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09lhm4wqs",
+            "b09qcp4579",
+            "b09rvf4jp1"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S8",
+      "name": "L1_08_click_option__click_buy",
+      "purpose": "Pick the option, then click the buy  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 584,
+      "succ_rate": 0.4657534246575342,
+      "per_family_succ": {
+        "electronics": 0.4891304347826087,
+        "fashion": 0.4074074074074074,
+        "garden": 0.427536231884058,
+        "beauty": 0.5508474576271186,
+        "grocery": 0.5
+      },
+      "per_family_solo": {
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0,
+        "beauty": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "medium",
+            "4-light"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S9",
+      "name": "L3_09_search_query__click_item__click_option__click_option__etc",
+      "purpose": "Search the query, then click the item, then pick the option, then pick the option, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 100,
+      "succ_rate": 0.43,
+      "per_family_succ": {
+        "fashion": 0.5128205128205128,
+        "garden": 0.3333333333333333,
+        "beauty": 0.4166666666666667,
+        "electronics": 0.2727272727272727,
+        "grocery": 0.625
+      },
+      "per_family_solo": {
+        "fashion": 1.0,
+        "garden": 1.0,
+        "beauty": 1.0,
+        "electronics": 1.0,
+        "grocery": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "anti perspirant",
+            "2x large relaxed fit black sweatpants",
+            "size 5 patent-beige high heel"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b005x7ixtk",
+            "b09qcvcyvy",
+            "b085rrl27j"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "pink",
+            "beige"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "black",
+            "small"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S10",
+      "name": "L1_10_click_option-size__click_buy",
+      "purpose": "Click the option-size, then click the buy  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "click<option-size>",
+        "click<buy>"
+      ],
+      "occurrences": 278,
+      "succ_rate": 0.5683453237410072,
+      "per_family_succ": {
+        "grocery": 0.8055555555555556,
+        "beauty": 0.9375,
+        "garden": 0.7777777777777778,
+        "electronics": 0.5,
+        "fashion": 0.48058252427184467
+      },
+      "per_family_solo": {
+        "grocery": 0.0,
+        "beauty": 0.0,
+        "garden": 0.0,
+        "electronics": 0.0,
+        "fashion": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "xx-large"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S11",
+      "name": "L3_11_search_query__click_item__click_option__click_option-size__etc",
+      "purpose": "Search the query, then click the item, then pick the option, then click the option-size, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option-size>",
+        "click<buy>"
+      ],
+      "occurrences": 53,
+      "succ_rate": 0.5849056603773585,
+      "per_family_succ": {
+        "grocery": 0.5,
+        "fashion": 0.5869565217391305,
+        "beauty": 0.5,
+        "garden": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 1.0,
+        "fashion": 1.0,
+        "beauty": 1.0,
+        "garden": 1.0
+      },
+      "families": [
+        "beauty",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "long sleeved brown shirt medium",
+            "smoked peppered bacon - 4 ounce (pack of 2)",
+            "open toe sandals with ankle strap in beige size 8"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09qqp3356",
+            "b09qcp4579",
+            "b09q37jqz6"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "blue",
+            "brown"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "xx-large",
+            "small"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S12",
+      "name": "L3_12_search_query__click_item__click_option-size__click_option__etc",
+      "purpose": "Search the query, then click the item, then click the option-size, then pick the option, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 49,
+      "succ_rate": 0.5510204081632653,
+      "per_family_succ": {
+        "fashion": 0.4666666666666667,
+        "beauty": 0.5,
+        "garden": 0.7142857142857143,
+        "electronics": 0.6666666666666666,
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "fashion": 1.0,
+        "beauty": 1.0,
+        "garden": 1.0,
+        "electronics": 1.0,
+        "grocery": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "hiking shoe vinyl acetate",
+            "tankini large pink",
+            "long lasting press on nails set of 34 pieces up to 40 dollars"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b089kgbjgw",
+            "b09mfz726l",
+            "b0941zy7c4"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "small"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S13",
+      "name": "L3_13_search_query__click_item__click_option-size__click_option-color",
+      "purpose": "Search the query, then click the item, then click the option-size, then click the option-color  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option-color>"
+      ],
+      "occurrences": 25,
+      "succ_rate": 0.92,
+      "per_family_succ": {
+        "electronics": 1.0,
+        "fashion": 0.8461538461538461,
+        "garden": 1.0,
+        "beauty": 1.0
+      },
+      "per_family_solo": {
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "pink size 5 high heel shoe with a rubber sole",
+            "large fitbit verse band for men and women",
+            "size 10 3rd generation in dark denim ethylene vinyl ultra train"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09ffbqmgm",
+            "b09prgmgtc",
+            "b08b1mcfkl"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "large",
+            "10",
+            "small"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "blue",
+            "black",
+            "pink"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S14",
+      "name": "L4_14_search_query__click_item__click_option-size__click_option-color__etc",
+      "purpose": "Search the query, then click the item, then click the option-size, then click the option-color, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 4,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option-color>",
+        "click<buy>"
+      ],
+      "occurrences": 25,
+      "succ_rate": 0.92,
+      "per_family_succ": {
+        "electronics": 1.0,
+        "fashion": 0.8461538461538461,
+        "garden": 1.0,
+        "beauty": 1.0
+      },
+      "per_family_solo": {
+        "electronics": 1.0,
+        "fashion": 1.0,
+        "garden": 1.0,
+        "beauty": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "pink size 5 high heel shoe with a rubber sole",
+            "large fitbit verse band for men and women",
+            "size 10 3rd generation in dark denim ethylene vinyl ultra train"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09ffbqmgm",
+            "b09prgmgtc",
+            "b08b1mcfkl"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "large",
+            "10",
+            "small"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "blue",
+            "black",
+            "pink"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S15",
+      "name": "L3_15_search_query__click_item__click_option-color__click_option-size__etc",
+      "purpose": "Search the query, then click the item, then click the option-color, then click the option-size, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-color>",
+        "click<option-size>",
+        "click<buy>"
+      ],
+      "occurrences": 33,
+      "succ_rate": 0.5454545454545454,
+      "per_family_succ": {
+        "electronics": 1.0,
+        "garden": 0.5,
+        "fashion": 0.48148148148148145,
+        "beauty": 1.0
+      },
+      "per_family_solo": {
+        "electronics": 1.0,
+        "garden": 1.0,
+        "fashion": 1.0,
+        "beauty": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "classic fit dark heather fish aquarium t-shirt size 2t for men",
+            "blue medium sized shorts with elastic waist",
+            "20m digital 4g lte coaxial cable that's male to female"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09p39qn2w",
+            "b07jvvdj6l",
+            "b09qcp4579"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "dark heather",
+            "blue"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "3t"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S16",
+      "name": "L2_16_search_query__click_item__click_option-flavor-name",
+      "purpose": "Search the query, then click the item, then click the option-flavor-name  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-flavor-name>"
+      ],
+      "occurrences": 31,
+      "succ_rate": 0.967741935483871,
+      "per_family_succ": {
+        "grocery": 0.967741935483871
+      },
+      "per_family_solo": {
+        "grocery": 0.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "bundle of crackers, spicy beef and cheese",
+            "capri sun pacific cooler mixed fruit naturally flavored juice drinks",
+            "chocolate coated wafers 4.41 ounce caramel"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b003i567w4",
+            "b0978q1kk9",
+            "b000r30x2a"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "chocolate peanut butter",
+            "spicy beef backpack bundle",
+            "pacific cooler"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S17",
+      "name": "L3_17_search_query__click_item__click_option-color__click_option__etc",
+      "purpose": "Search the query, then click the item, then click the option-color, then pick the option, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-color>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 27,
+      "succ_rate": 0.5555555555555556,
+      "per_family_succ": {
+        "beauty": 0.5,
+        "fashion": 0.2,
+        "garden": 0.5454545454545454,
+        "grocery": 1.0,
+        "electronics": 0.75
+      },
+      "per_family_solo": {
+        "beauty": 1.0,
+        "fashion": 1.0,
+        "garden": 1.0,
+        "grocery": 1.0,
+        "electronics": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "4 fluid ounce green envy hair dye, 3 pack",
+            "men's wrangler jeans, smoke storm cowboy cut",
+            "twin-sized flat sheets gray"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09r1t2p6v",
+            "b01ipzcpxq",
+            "b00918by5c"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "grey"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "full",
+            "38mm",
+            "4 fl oz (pack of 1)"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S18",
+      "name": "L3_18_search_query__click_item__click_option-flavor-name__click_option-size__etc",
+      "purpose": "Search the query, then click the item, then click the option-flavor-name, then click the option-size, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-flavor-name>",
+        "click<option-size>",
+        "click<buy>"
+      ],
+      "occurrences": 10,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 1.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "capri sun pacific cooler mixed fruit naturally flavored juice drinks",
+            "chocolate coated wafers 4.41 ounce caramel",
+            "2.6 oz pouch pack of 12 buffalo style starkist chicken creations"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b000r30x2a",
+            "b085qmttsc",
+            "b07bz4h7kc"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "pacific cooler",
+            "caramel",
+            "buffalo style"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "6 fl oz (pack of 10)",
+            "4.41 ounce",
+            "2.6 ounce (pack of 12)"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S19",
+      "name": "L3_19_search_query__click_item__click_option-flavor-name__click_option__etc",
+      "purpose": "Search the query, then click the item, then click the option-flavor-name, then pick the option, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-flavor-name>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 9,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 1.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "3.52 ounce packet of kat a kat seasoning",
+            "non alcoholic sparkling beverage sauvignon blanc",
+            "sugar free paddy syrup keto macadamia"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b003i567w4",
+            "b08xm81s7m",
+            "b09hl5pf8x"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "kat a kat",
+            "sauvignon blanc",
+            "macadamia nut"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "4.25 ounce (pack of 12)",
+            "3.52 ounce (pack of 1)",
+            "16 fl oz (pack of 4)"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S20",
+      "name": "L3_20_search_query__click_item__click_option-flavor-name__click_buy",
+      "purpose": "Search the query, then click the item, then click the option-flavor-name, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-flavor-name>",
+        "click<buy>"
+      ],
+      "occurrences": 11,
+      "succ_rate": 0.9090909090909091,
+      "per_family_succ": {
+        "grocery": 0.9090909090909091
+      },
+      "per_family_solo": {
+        "grocery": 1.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "bundle of crackers, spicy beef and cheese",
+            "jack daniel's pecan gift",
+            "french vanilla zero calorie zero sugarand flavor stevia energy"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b0978q1kk9",
+            "b01mxl8avd",
+            "b087n61yt8"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "spicy beef backpack bundle",
+            "jack daniels pecan",
+            "stevia energy"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S21",
+      "name": "L3_21_search_query__click_item__click_option__click_option-color",
+      "purpose": "Search the query, then click the item, then pick the option, then click the option-color  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option-color>"
+      ],
+      "occurrences": 11,
+      "succ_rate": 0.9090909090909091,
+      "per_family_succ": {
+        "fashion": 1.0,
+        "garden": 0.6666666666666666,
+        "electronics": 1.0,
+        "beauty": 1.0
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "garden": 0.0,
+        "electronics": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "khaki steel toe shoes size 11 women's",
+            "eggplant purple oval rug",
+            "light weight a34 color photo background"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b08xytsz9t",
+            "b09mg9x7y5",
+            "b09nlrn157"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "11 women | 9.5 men",
+            "4' x 6' oval",
+            "7x5ft | 2.1x1.5m"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "khaki",
+            "eggplant purple"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S22",
+      "name": "L4_22_search_query__click_item__click_option__click_option-color__etc",
+      "purpose": "Search the query, then click the item, then pick the option, then click the option-color, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 4,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option-color>",
+        "click<buy>"
+      ],
+      "occurrences": 10,
+      "succ_rate": 0.9,
+      "per_family_succ": {
+        "fashion": 1.0,
+        "garden": 0.6666666666666666,
+        "electronics": 1.0,
+        "beauty": 1.0
+      },
+      "per_family_solo": {
+        "fashion": 1.0,
+        "garden": 1.0,
+        "electronics": 1.0,
+        "beauty": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "khaki steel toe shoes size 11 women's",
+            "eggplant purple oval rug",
+            "light weight a34 color photo background"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b08xytsz9t",
+            "b09mg9x7y5",
+            "b09nlrn157"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "11 women | 9.5 men",
+            "4' x 6' oval",
+            "7x5ft | 2.1x1.5m"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "khaki",
+            "eggplant purple"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S23",
+      "name": "L3_23_search_query__click_item__click_option-size__click_option-flavor-name",
+      "purpose": "Search the query, then click the item, then click the option-size, then click the option-flavor-name  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option-flavor-name>"
+      ],
+      "occurrences": 8,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 0.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "soy free 3.5 ounce 4-pack of dang thai rice chips",
+            "2-ounce packs of omega-3 mix 14 count box",
+            "buttermilk syrup pack of 4 maple flavored"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b06xwcq3w8",
+            "b07c5q91c6",
+            "b07hkk54ry"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "3.5 ounce (pack of 4)",
+            "2 ounce (pack of 14)",
+            "4 pack"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "aged cheddar",
+            "omega-3 mix",
+            "maple"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S24",
+      "name": "L4_24_search_query__click_item__click_option-size__click_option-flavor-name__etc",
+      "purpose": "Search the query, then click the item, then click the option-size, then click the option-flavor-name, then click the buy  [params: x, x_1, x_2, x_3]",
+      "level": 4,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option-flavor-name>",
+        "click<buy>"
+      ],
+      "occurrences": 7,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 1.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-flavor-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "2-ounce packs of omega-3 mix 14 count box",
+            "buttermilk syrup pack of 4 maple flavored",
+            "100 count friends bunny grahams party mix"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b07c5q91c6",
+            "b07hkk54ry",
+            "b00kl19j4q"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "2 ounce (pack of 14)",
+            "4 pack",
+            "100 count (pack of 1)"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "omega-3 mix",
+            "maple",
+            "friends bunny grahams"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S25",
+      "name": "L1_25_search_query__click_next",
+      "purpose": "Search the query, then click the next  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>"
+      ],
+      "occurrences": 54,
+      "succ_rate": 0.2777777777777778,
+      "per_family_succ": {
+        "garden": 0.5,
+        "beauty": 0.2,
+        "electronics": 0.0,
+        "fashion": 0.35294117647058826,
+        "grocery": 0.16666666666666666
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "beauty": 0.0,
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "pendant light with dimmer switch up to 110 dollars",
+            "brown tan synthetic hairpiece",
+            "wireless bluetooth speakers"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S26",
+      "name": "L2_26_search_query__click_item__click_option-style",
+      "purpose": "Search the query, then click the item, then click the option-style  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-style>"
+      ],
+      "occurrences": 13,
+      "succ_rate": 0.7692307692307693,
+      "per_family_succ": {
+        "garden": 0.6666666666666666,
+        "beauty": 1.0,
+        "grocery": 0.6666666666666666,
+        "electronics": 0.5
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "beauty": 0.0,
+        "grocery": 0.0,
+        "electronics": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-style",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "futon and chaise set that is made with faux leather in navy linen color",
+            "extra round 53mm brush",
+            "island vanilla scent hair fragrance"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b005fkmuhq",
+            "b016b10nas",
+            "b06zxzc8dq"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "futon and chaise set",
+            "extra round brush 53mm",
+            "island vanilla - pack of 1"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S27",
+      "name": "L3_27_search_query__click_item__click_option__click_option",
+      "purpose": "Search the query, then click the item, then pick the option, then pick the option  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option>"
+      ],
+      "occurrences": 117,
+      "succ_rate": 0.42735042735042733,
+      "per_family_succ": {
+        "fashion": 0.4782608695652174,
+        "garden": 0.34375,
+        "beauty": 0.38461538461538464,
+        "electronics": 0.375,
+        "grocery": 0.6
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "garden": 0.0,
+        "beauty": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "anti perspirant",
+            "2x large relaxed fit black sweatpants",
+            "size 5 patent-beige high heel"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b005x7ixtk",
+            "b09qcvcyvy",
+            "b085rrl27j"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "pink",
+            "white"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "black",
+            "small"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S28",
+      "name": "L4_28_search_query__click_item__click_option__click_option__etc",
+      "purpose": "Search the query, then click the item, then pick the option, then pick the option, then pick the option, then click the buy  [params: x, x_1, x_2, x_3, x_4]",
+      "level": 4,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option>",
+        "click<option>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 14,
+      "succ_rate": 0.35714285714285715,
+      "per_family_succ": {
+        "beauty": 0.0,
+        "fashion": 0.2,
+        "garden": 0.5,
+        "electronics": 0.6,
+        "grocery": 0.0
+      },
+      "per_family_solo": {
+        "beauty": 1.0,
+        "fashion": 1.0,
+        "garden": 1.0,
+        "electronics": 1.0,
+        "grocery": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_4"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "old style brown hair dye single pack",
+            "red lace aqua water socks",
+            "cactus drink coasters 4 pack"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b08khxsfrh",
+            "b07p9zlx4q",
+            "b09j8c68n5"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "white",
+            "single pack",
+            "flamingo-pink"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "copper brown",
+            "h09-red",
+            "bullfightcbu9743"
+          ]
+        },
+        {
+          "name": "x_4",
+          "slot": "option",
+          "step_index": 4,
+          "py_type": "str",
+          "examples": [
+            "white",
+            "natural brown",
+            "9.5-10.5 women | 8.5-9 men"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S29",
+      "name": "L2_29_search_query__click_next__click_item",
+      "purpose": "Search the query, then click the next, then click the item  [params: x, x_1]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<item>"
+      ],
+      "occurrences": 32,
+      "succ_rate": 0.25,
+      "per_family_succ": {
+        "beauty": 0.14285714285714285,
+        "electronics": 0.0,
+        "grocery": 0.3333333333333333,
+        "fashion": 0.36363636363636365,
+        "garden": 0.25
+      },
+      "per_family_solo": {
+        "beauty": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "brown tan synthetic hairpiece",
+            "wireless bluetooth speakers",
+            "gold plated hdmi adapter 4k"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "b09t31q8dd",
+            "b0928qy1h6",
+            "b087cxdz1s"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S30",
+      "name": "L2_30_search_query__click_next__click_next",
+      "purpose": "Search the query, then click the next, then click the next  [params: x]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<next>"
+      ],
+      "occurrences": 22,
+      "succ_rate": 0.3181818181818182,
+      "per_family_succ": {
+        "garden": 0.6666666666666666,
+        "fashion": 0.3333333333333333,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "beauty": 0.3333333333333333
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "fashion": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "pendant light with dimmer switch up to 110 dollars",
+            "open toe sandals ankle strap size 10",
+            "wall mountable high power 24 watt led lamp"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S31",
+      "name": "L2_31_search_query__click_item__click_option-scent",
+      "purpose": "Search the query, then click the item, then click the option-scent  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-scent>"
+      ],
+      "occurrences": 8,
+      "succ_rate": 0.875,
+      "per_family_succ": {
+        "garden": 1.0,
+        "beauty": 0.8571428571428571
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-scent",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "lead free luxury scented candle in tin voyager",
+            "flirt scent solid perfume",
+            "lavender foot peel mask dry skin fine lines"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b091d87qmm",
+            "b088wg813m",
+            "b09p4z74xn"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "voyager",
+            "flirt",
+            "lavender"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S32",
+      "name": "L3_32_search_query__click_item__click_option-style__click_buy",
+      "purpose": "Search the query, then click the item, then click the option-style, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-style>",
+        "click<buy>"
+      ],
+      "occurrences": 5,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "beauty": 1.0,
+        "garden": 1.0,
+        "electronics": 1.0
+      },
+      "per_family_solo": {
+        "beauty": 1.0,
+        "garden": 1.0,
+        "electronics": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "garden"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-style",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "extra round 53mm brush",
+            "island vanilla scent hair fragrance",
+            "18\" directors chair with solid wood and a natural frame"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b016b10nas",
+            "b06zxzc8dq",
+            "b006yb5s6u"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "extra round brush 53mm",
+            "island vanilla - pack of 1",
+            "natural frame - solid wood"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S33",
+      "name": "L2_33_click_option-size__click_option__click_buy",
+      "purpose": "Click the option-size, then pick the option, then click the buy  [params: x, x_1]",
+      "level": 2,
+      "primitive_keys": [
+        "click<option-size>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 60,
+      "succ_rate": 0.55,
+      "per_family_succ": {
+        "fashion": 0.47368421052631576,
+        "electronics": 0.6,
+        "beauty": 0.5,
+        "garden": 0.7142857142857143,
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "electronics": 0.0,
+        "beauty": 0.0,
+        "garden": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "small"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "option",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S34",
+      "name": "L1_34_click_option-color__click_buy",
+      "purpose": "Click the option-color, then click the buy  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "click<option-color>",
+        "click<buy>"
+      ],
+      "occurrences": 139,
+      "succ_rate": 0.841726618705036,
+      "per_family_succ": {
+        "garden": 0.875,
+        "electronics": 0.78125,
+        "fashion": 0.8333333333333334,
+        "beauty": 0.868421052631579,
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "beauty": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "blue",
+            "pink"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S35",
+      "name": "L2_35_click_option-color__click_option__click_buy",
+      "purpose": "Click the option-color, then pick the option, then click the buy  [params: x, x_1]",
+      "level": 2,
+      "primitive_keys": [
+        "click<option-color>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 34,
+      "succ_rate": 0.6176470588235294,
+      "per_family_succ": {
+        "beauty": 0.5,
+        "fashion": 0.5454545454545454,
+        "garden": 0.5833333333333334,
+        "grocery": 1.0,
+        "electronics": 0.75
+      },
+      "per_family_solo": {
+        "beauty": 0.0,
+        "fashion": 0.0,
+        "garden": 0.0,
+        "grocery": 0.0,
+        "electronics": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option-color",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "white",
+            "black",
+            "grey"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "option",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "large",
+            "small",
+            "full"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S36",
+      "name": "L3_36_search_query__click_next__click_next__click_item",
+      "purpose": "Search the query, then click the next, then click the next, then click the item  [params: x, x_1]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<next>",
+        "click<item>"
+      ],
+      "occurrences": 10,
+      "succ_rate": 0.4,
+      "per_family_succ": {
+        "garden": 1.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "beauty": 1.0,
+        "fashion": 0.0
+      },
+      "per_family_solo": {
+        "garden": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "beauty": 0.0,
+        "fashion": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "pendant light with dimmer switch up to 110 dollars",
+            "wall mountable high power 24 watt led lamp",
+            "apple cinnamon banana chips, 16 pack"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "b07pvc8px3",
+            "b07n4hvc5b",
+            "b0829qqhcs"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S37",
+      "name": "L3_37_search_query__click_item__click_option-size__click_option",
+      "purpose": "Search the query, then click the item, then click the option-size, then pick the option  [params: x, x_1, x_2, x_3]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-size>",
+        "click<option>"
+      ],
+      "occurrences": 56,
+      "succ_rate": 0.5535714285714286,
+      "per_family_succ": {
+        "fashion": 0.45454545454545453,
+        "beauty": 0.5,
+        "garden": 0.7142857142857143,
+        "electronics": 0.8,
+        "grocery": 0.8
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "beauty": 0.0,
+        "garden": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-size",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_3"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "hiking shoe vinyl acetate",
+            "tankini large pink",
+            "long lasting press on nails set of 34 pieces up to 40 dollars"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b089kgbjgw",
+            "b09mfz726l",
+            "b0941zy7c4"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "large",
+            "small"
+          ]
+        },
+        {
+          "name": "x_3",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "white",
+            "blue"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S38",
+      "name": "L3_38_search_query__click_item__click_option-scent__click_buy",
+      "purpose": "Search the query, then click the item, then click the option-scent, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-scent>",
+        "click<buy>"
+      ],
+      "occurrences": 5,
+      "succ_rate": 0.8,
+      "per_family_succ": {
+        "beauty": 0.8
+      },
+      "per_family_solo": {
+        "beauty": 1.0
+      },
+      "families": [
+        "beauty"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-scent",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "flirt scent solid perfume",
+            "lavender foot peel mask dry skin fine lines",
+            "fresh rain, white floral (2 packages) natural deodorant for women | fresh rain + coconut oil - safe for sensitive skin"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b088wg813m",
+            "b09p4z74xn",
+            "b08hjmvqtw"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "flirt",
+            "lavender",
+            "2 pack fresh rain, white floral"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S39",
+      "name": "L2_39_search_query__click_item__click_option-fit-type",
+      "purpose": "Search the query, then click the item, then click the option-fit-type  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-fit-type>"
+      ],
+      "occurrences": 6,
+      "succ_rate": 0.8333333333333334,
+      "per_family_succ": {
+        "fashion": 0.8333333333333334
+      },
+      "per_family_solo": {
+        "fashion": 0.0
+      },
+      "families": [
+        "fashion"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-fit-type",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "guardians of the galaxy retro logo tee",
+            "small black t-shirt women alpaca design",
+            "men's baby blue classic fit shirt"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b07pk1nzy6",
+            "b09mlqxc37",
+            "b08csnbj7d"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "men",
+            "women"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S40",
+      "name": "L3_40_search_query__click_next__click_next__click_next",
+      "purpose": "Search the query, then click the next, then click the next, then click the next  [params: x]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<next>",
+        "click<next>"
+      ],
+      "occurrences": 12,
+      "succ_rate": 0.25,
+      "per_family_succ": {
+        "fashion": 0.5,
+        "garden": 0.3333333333333333,
+        "grocery": 0.0,
+        "beauty": 0.0
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "garden": 0.0,
+        "grocery": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "open toe sandals ankle strap size 10",
+            "flat packed, wood finish love seat",
+            "polyester long sleeves sweatshirt up to 140 dollars for daily wear"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S41",
+      "name": "L4_41_search_query__click_next__click_next__click_next__etc",
+      "purpose": "Search the query, then click the next, then click the next, then click the next, then click the item  [params: x, x_1]",
+      "level": 4,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<next>",
+        "click<next>",
+        "click<item>"
+      ],
+      "occurrences": 10,
+      "succ_rate": 0.3,
+      "per_family_succ": {
+        "fashion": 0.5,
+        "beauty": 0.0,
+        "garden": 0.5,
+        "grocery": 0.0
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "beauty": 0.0,
+        "garden": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "open toe sandals ankle strap size 10",
+            "polyester long sleeves sweatshirt up to 140 dollars for daily wear",
+            "paraben free hair color"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 4,
+          "py_type": "str",
+          "examples": [
+            "b093cg1rnp",
+            "b09qt1ybxb",
+            "b076k37f23"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S42",
+      "name": "L2_42_click_option__click_option__click_buy",
+      "purpose": "Pick the option, then pick the option, then click the buy  [params: x, x_1]",
+      "level": 2,
+      "primitive_keys": [
+        "click<option>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 127,
+      "succ_rate": 0.4094488188976378,
+      "per_family_succ": {
+        "fashion": 0.44,
+        "garden": 0.36363636363636365,
+        "beauty": 0.4,
+        "electronics": 0.4117647058823529,
+        "grocery": 0.4166666666666667
+      },
+      "per_family_solo": {
+        "fashion": 0.0,
+        "garden": 0.0,
+        "beauty": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "pink",
+            "beige"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "option",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "medium",
+            "black",
+            "large"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S43",
+      "name": "L1_43_click_item__click_buy",
+      "purpose": "Click the item, then click the buy  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "click<item>",
+        "click<buy>"
+      ],
+      "occurrences": 774,
+      "succ_rate": 0.5529715762273901,
+      "per_family_succ": {
+        "beauty": 0.5733333333333334,
+        "electronics": 0.6138613861386139,
+        "grocery": 0.44,
+        "garden": 0.44537815126050423,
+        "fashion": 0.6504854368932039
+      },
+      "per_family_solo": {
+        "beauty": 0.0,
+        "electronics": 0.0,
+        "grocery": 0.0,
+        "garden": 0.0,
+        "fashion": 0.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "b093k5jk25",
+            "b07b6dvg41",
+            "b08ywkvnlt"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S44",
+      "name": "L1_44_click_option-flavor__click_buy",
+      "purpose": "Click the option-flavor, then click the buy  [params: x]",
+      "level": 1,
+      "primitive_keys": [
+        "click<option-flavor>",
+        "click<buy>"
+      ],
+      "occurrences": 5,
+      "succ_rate": 1.0,
+      "per_family_succ": {
+        "grocery": 1.0
+      },
+      "per_family_solo": {
+        "grocery": 0.0
+      },
+      "families": [
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "click",
+          "role": "option-flavor",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "option",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "triple blend flakes",
+            "the og crispies",
+            "strawberries + apples"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S45",
+      "name": "L2_45_search_query__click_item__click_option-pattern-name",
+      "purpose": "Search the query, then click the item, then click the option-pattern-name  [params: x, x_1, x_2]",
+      "level": 2,
+      "primitive_keys": [
+        "search<query>",
+        "click<item>",
+        "click<option-pattern-name>"
+      ],
+      "occurrences": 5,
+      "succ_rate": 0.6,
+      "per_family_succ": {
+        "grocery": 0.6666666666666666,
+        "beauty": 0.5
+      },
+      "per_family_solo": {
+        "grocery": 0.0,
+        "beauty": 0.0
+      },
+      "families": [
+        "beauty",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option-pattern-name",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "birthday party cupcake toppers gold 30",
+            "original udder balm moisturizer fragrance free 16 oz pump",
+            "temporary tattoos, 06 pattern"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 1,
+          "py_type": "str",
+          "examples": [
+            "b09k8k5szb",
+            "b00eoxepri",
+            "b08qcsf6w1"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "gold 30",
+            "16 oz pump",
+            "pattern 06"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S46",
+      "name": "L3_46_search_query__click_next__click_item__click_buy",
+      "purpose": "Search the query, then click the next, then click the item, then click the buy  [params: x, x_1]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<item>",
+        "click<buy>"
+      ],
+      "occurrences": 14,
+      "succ_rate": 0.14285714285714285,
+      "per_family_succ": {
+        "electronics": 0.0,
+        "fashion": 0.0,
+        "grocery": 0.0,
+        "garden": 0.3333333333333333,
+        "beauty": 0.3333333333333333
+      },
+      "per_family_solo": {
+        "electronics": 1.0,
+        "fashion": 1.0,
+        "grocery": 1.0,
+        "garden": 1.0,
+        "beauty": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "fashion",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "gold plated hdmi adapter 4k",
+            "pair of water resistant brown pants",
+            "gift basket milk chocolate peanuts"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "b087cxdz1s",
+            "b08sg2lqqn",
+            "b07v65sls7"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    },
+    {
+      "skill_id": "S47",
+      "name": "L3_47_search_query__click_next__click_item__click_option__etc",
+      "purpose": "Search the query, then click the next, then click the item, then pick the option, then click the buy  [params: x, x_1, x_2]",
+      "level": 3,
+      "primitive_keys": [
+        "search<query>",
+        "click<next>",
+        "click<item>",
+        "click<option>",
+        "click<buy>"
+      ],
+      "occurrences": 5,
+      "succ_rate": 0.2,
+      "per_family_succ": {
+        "electronics": 0.0,
+        "beauty": 0.0,
+        "grocery": 1.0,
+        "garden": 0.0
+      },
+      "per_family_solo": {
+        "electronics": 1.0,
+        "beauty": 1.0,
+        "grocery": 1.0,
+        "garden": 1.0
+      },
+      "families": [
+        "beauty",
+        "electronics",
+        "garden",
+        "grocery"
+      ],
+      "steps": [
+        {
+          "verb": "search",
+          "role": "query",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "next",
+          "label": "",
+          "const": {},
+          "params": {}
+        },
+        {
+          "verb": "click",
+          "role": "item",
+          "label": "",
+          "const": {},
+          "params": {
+            "text": "x_1"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "option",
+          "label": "",
+          "const": {},
+          "params": {
+            "option": "x_2"
+          }
+        },
+        {
+          "verb": "click",
+          "role": "buy",
+          "label": "",
+          "const": {},
+          "params": {}
+        }
+      ],
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "text",
+          "step_index": 0,
+          "py_type": "str",
+          "examples": [
+            "wireless bluetooth speakers",
+            "pink hair styling parting comb",
+            "gluten free dried coconut"
+          ]
+        },
+        {
+          "name": "x_1",
+          "slot": "text",
+          "step_index": 2,
+          "py_type": "str",
+          "examples": [
+            "b0928qy1h6",
+            "b09h5hmywf",
+            "b07phmmnwr"
+          ]
+        },
+        {
+          "name": "x_2",
+          "slot": "option",
+          "step_index": 3,
+          "py_type": "str",
+          "examples": [
+            "black",
+            "fresh pink",
+            "pack of 12"
+          ]
+        }
+      ],
+      "source": "bpe",
+      "verified": false,
+      "verify_note": "",
+      "extra": {}
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill_files": {
+    "general_skills": "general_skills.md",
+    "color": "color.md",
+    "fit_type": "fit_type.md",
+    "flavor": "flavor.md",
+    "flavor_name": "flavor_name.md",
+    "pattern_name": "pattern_name.md",
+    "scent": "scent.md",
+    "size": "size.md",
+    "style": "style.md"
+  },
+  "task_to_skill": {
+    "color": "color",
+    "fit_type": "fit_type",
+    "flavor": "flavor",
+    "flavor_name": "flavor_name",
+    "pattern_name": "pattern_name",
+    "scent": "scent",
+    "size": "size",
+    "style": "style"
+  },
+  "task_keywords": {
+    "color": [
+      "color:",
+      " color "
+    ],
+    "fit_type": [
+      "fit type:",
+      " fit type "
+    ],
+    "flavor": [
+      "flavor:",
+      " flavor "
+    ],
+    "flavor_name": [
+      "flavor:",
+      " flavor "
+    ],
+    "pattern_name": [
+      "pattern:",
+      " pattern "
+    ],
+    "scent": [
+      "scent:",
+      " scent "
+    ],
+    "size": [
+      "size:",
+      " size "
+    ],
+    "style": [
+      "style:",
+      " style "
+    ]
+  }
+}

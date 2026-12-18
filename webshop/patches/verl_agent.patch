@@ -1,0 +1,54 @@
+diff --git a/agent_system/environments/env_manager.py b/agent_system/environments/env_manager.py
+index ab09dff..236694d 100644
+--- a/agent_system/environments/env_manager.py
++++ b/agent_system/environments/env_manager.py
+@@ -417,6 +417,7 @@ class WebshopEnvironmentManager(EnvironmentManagerBase):
+         # add action_valid to infos
+         for i, info in enumerate(infos):
+             info['is_action_valid'] = to_numpy(valids[i])
++            info['executed_action'] = actions[i]  # X-Tree bonus: post-projection action
+ 
+         rewards = to_numpy(rewards)
+         dones = to_numpy(dones)
+diff --git a/agent_system/environments/env_package/webshop/envs.py b/agent_system/environments/env_package/webshop/envs.py
+index fdc2ce6..1e5203e 100644
+--- a/agent_system/environments/env_package/webshop/envs.py
++++ b/agent_system/environments/env_package/webshop/envs.py
+@@ -43,6 +43,7 @@ class WebshopWorker:
+         info = dict(info or {})  # make a *copy* so we can mutate safely
+         info['available_actions'] = self.env.get_available_actions()
+         info['task_score'] = reward
++        info['goal_options'] = getattr(self, '_goal_options', {})  # X-Tree bonus: typed goal options
+ 
+         # Redefine reward. We only use rule-based reward - win for 10, lose for 0.
+         if done and reward == 1.0:
+@@ -60,6 +61,11 @@ class WebshopWorker:
+         info = dict(info or {})
+         info['available_actions'] = self.env.get_available_actions()
+         info['won'] = False
++        try:
++            goal = self.env.server.user_sessions[str(idx)]['goal']
++            self._goal_options = dict(goal.get('goal_options') or {})
++        except Exception:
++            self._goal_options = {}
+         return obs, info
+     
+     def render(self, mode_for_render):
+diff --git a/agent_system/multi_turn_rollout/rollout_loop.py b/agent_system/multi_turn_rollout/rollout_loop.py
+index d79e678..aa557b7 100644
+--- a/agent_system/multi_turn_rollout/rollout_loop.py
++++ b/agent_system/multi_turn_rollout/rollout_loop.py
+@@ -411,6 +411,13 @@ class TrajectoryCollector:
+                     episode_lengths=episode_lengths,
+                     )
+         
++        # X-Tree bonus on training rollouts (webshop/recipe/xtree_reward)
++        xtree_cfg = self.config.env.get('xtree_reward', None)
++        if xtree_cfg is not None and xtree_cfg.get('enable', False) and getattr(envs.envs, 'is_train', True):
++            from recipe.xtree_reward.transform import apply_xtree_reward
++            episode_rewards = apply_xtree_reward(
++                xtree_cfg, episode_rewards, uid_batch, total_batch_list, total_infos)
++
+         return total_batch_list, episode_rewards, episode_lengths, success, traj_uid, tool_callings
+     
+     def dynamic_multi_turn_loop(

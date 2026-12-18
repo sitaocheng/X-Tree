@@ -1,0 +1,140 @@
+{
+  "skill_files": {
+    "general_skills": "general_skills.md",
+    "boil": "boil.md",
+    "change_the_state_of_matter_of": "change_the_state_of_matter_of.md",
+    "chemistry_mix": "chemistry_mix.md",
+    "chemistry_mix_paint_secondary_color": "chemistry_mix_paint_secondary_color.md",
+    "chemistry_mix_paint_tertiary_color": "chemistry_mix_paint_tertiary_color.md",
+    "find_animal": "find_animal.md",
+    "find_living_thing": "find_living_thing.md",
+    "find_non_living_thing": "find_non_living_thing.md",
+    "find_plant": "find_plant.md",
+    "freeze": "freeze.md",
+    "identify_life_stages_1": "identify_life_stages_1.md",
+    "identify_life_stages_2": "identify_life_stages_2.md",
+    "lifespan_longest_lived": "lifespan_longest_lived.md",
+    "lifespan_longest_lived_then_shortest_lived": "lifespan_longest_lived_then_shortest_lived.md",
+    "lifespan_shortest_lived": "lifespan_shortest_lived.md",
+    "measure_melting_point_known_substance": "measure_melting_point_known_substance.md",
+    "melt": "melt.md",
+    "power_component": "power_component.md",
+    "power_component_renewable_vs_nonrenewable_energy": "power_component_renewable_vs_nonrenewable_energy.md",
+    "test_conductivity": "test_conductivity.md",
+    "test_conductivity_of_unknown_substances": "test_conductivity_of_unknown_substances.md",
+    "use_thermometer": "use_thermometer.md"
+  },
+  "task_to_skill": {
+    "boil": "boil",
+    "change_the_state_of_matter_of": "change_the_state_of_matter_of",
+    "chemistry_mix": "chemistry_mix",
+    "chemistry_mix_paint_secondary_color": "chemistry_mix_paint_secondary_color",
+    "chemistry_mix_paint_tertiary_color": "chemistry_mix_paint_tertiary_color",
+    "find_animal": "find_animal",
+    "find_living_thing": "find_living_thing",
+    "find_non_living_thing": "find_non_living_thing",
+    "find_plant": "find_plant",
+    "freeze": "freeze",
+    "identify_life_stages_1": "identify_life_stages_1",
+    "identify_life_stages_2": "identify_life_stages_2",
+    "lifespan_longest_lived": "lifespan_longest_lived",
+    "lifespan_longest_lived_then_shortest_lived": "lifespan_longest_lived_then_shortest_lived",
+    "lifespan_shortest_lived": "lifespan_shortest_lived",
+    "measure_melting_point_known_substance": "measure_melting_point_known_substance",
+    "melt": "melt",
+    "power_component": "power_component",
+    "power_component_renewable_vs_nonrenewable_energy": "power_component_renewable_vs_nonrenewable_energy",
+    "test_conductivity": "test_conductivity",
+    "test_conductivity_of_unknown_substances": "test_conductivity_of_unknown_substances",
+    "use_thermometer": "use_thermometer"
+  },
+  "task_keywords": {
+    "boil": [
+      "acceptable"
+    ],
+    "chemistry_mix": [
+      "ingredients"
+    ],
+    "chemistry_mix_paint_tertiary_color": [
+      "completely"
+    ],
+    "find_animal": [
+      "animal",
+      "move"
+    ],
+    "find_non_living_thing": [
+      "non-living"
+    ],
+    "find_plant": [
+      "plant",
+      "move"
+    ],
+    "freeze": [
+      "freeze"
+    ],
+    "identify_life_stages_2": [
+      "plants"
+    ],
+    "lifespan_longest_lived_then_shortest_lived": [
+      "longest",
+      "then"
+    ],
+    "measure_melting_point_known_substance": [
+      "melting"
+    ],
+    "melt": [
+      "actions",
+      "melt"
+    ],
+    "power_component_renewable_vs_nonrenewable_energy": [
+      "using"
+    ],
+    "test_conductivity_of_unknown_substances": [
+      "unknown",
+      "nonconductive"
+    ],
+    "use_thermometer": [
+      "temperature"
+    ],
+    "identify_life_stages_1": [
+      "from",
+      "life",
+      "starting"
+    ],
+    "power_component": [
+      "circuit",
+      "that",
+      "electrical"
+    ],
+    "chemistry_mix_paint_secondary_color": [
+      "paint",
+      "when",
+      "done"
+    ],
+    "change_the_state_of_matter_of": [
+      "actions",
+      "that",
+      "will"
+    ],
+    "lifespan_longest_lived": [
+      "longest",
+      "location",
+      "outside"
+    ],
+    "lifespan_shortest_lived": [
+      "shortest",
+      "location",
+      "focus"
+    ],
+    "find_living_thing": [
+      "move",
+      "living",
+      "then"
+    ],
+    "test_conductivity": [
+      "nonconductive",
+      "around",
+      "first"
+    ]
+  }
+}

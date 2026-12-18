@@ -1,0 +1,10 @@
+# X-Tree mining config for WebShop (the tree used in the paper).
+canonicalize:
+  label_max_tokens: 3
+miner:
+  max_skills: 60
+  min_frequency: 5
+  mdl_lambda: 0.5
+  max_skill_len: 8
+  min_families: 1
+  min_success_rate: 0.0

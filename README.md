@@ -1,32 +1,62 @@
 # X-Tree: Tokenizing Reusable Experience for Efficient Agent Generalization
 
-**ICLR 2027**
-
-**Sitao Cheng**<sup>1</sup>, **Xunjian Yin**<sup>2</sup>, **Zhiyuan Sun**<sup>1</sup>, **Yuxuan Li**<sup>1</sup>, **Ruiwen Zhou**<sup>3</sup>, **Xiangru Jian**<sup>1</sup>, **Victor Zhong**<sup>1</sup>
-
-<sup>1</sup>University of Waterloo · <sup>2</sup>Duke University · <sup>3</sup>National University of Singapore
-
 [**Project page**](https://sitaocheng.github.io/xtree/) · [**Paper**](https://arxiv.org/abs/2609.32993) · [**Hugging Face**](https://huggingface.co/papers/2609.32993) · [**Blog**](https://sitaocheng.github.io/xtree/blog.html)
 
-> **Accepted to ICLR 2027.** The code, mined trees and training recipes will be released in this repository. Watch the repository to be notified.
+X-Tree mines the routines that recur across agent trajectories into a tree of reusable skills, with no LLM calls, and uses the tree to guide training.
+Each action becomes a typed token `verb<role>`.
+Adjacent symbols merge by X-Score (recurrence × length × success) while the merge compresses the corpus, and the merges form the tree.
 
-## Overview
-
-X-Tree mines the routines that recur across agent trajectories into a tree of reusable skills, with no LLM calls, and trains on that tree. Each action becomes a typed token `verb⟨role⟩`; adjacent symbols merge by X-Score (recurrence × length × success) while the merge compresses the corpus, and the merges form a hierarchy. The tree enters training in three ways:
-
-- **Offline RL:** each X-Tree node is one RL instance, rewarded for step matching and a depth-scaled completion bonus.
-- **Online RLVR:** an adaptive bonus for every mined skill a rollout executes, strongest when the verifier signal is scarce.
-- **On-policy self-distillation:** the rendered X-Tree is the self-teacher's privileged context, in place of an LLM-written skill bank.
-
-Experiments cover WebArena, ScienceWorld and WebShop at 1.5B, 3B and 7B.
 The [project page](https://sitaocheng.github.io/xtree/) explains the method with figures, shows the results, and has an interactive explorer of the mined trees.
+This README covers the code.
 
-## Planned release
+## The tree enters training in three ways
 
-- The X-Tree miner: canonicalization, X-Score merging and tree construction.
-- The mined trees for WebArena, ScienceWorld and WebShop.
-- Training and evaluation recipes for offline RL, online RLVR and on-policy self-distillation.
-- Trained checkpoints of the X-Tree models on Hugging Face.
+| Integration | What the tree gives | Environment | Code |
+|---|---|---|---|
+| Offline RL | Each node is one RL instance, rewarded for step matching and a depth-scaled completion bonus. | WebArena | [`webarena/`](webarena) |
+| Online RLVR | A bonus for each mined skill a rollout executes, weighted up when the outcome reward is scarce. | ScienceWorld, WebShop | [`sciworld/`](sciworld), [`webshop/`](webshop) |
+| On-policy self-distillation (OPSD) | The rendered tree is the teacher's skill bank, in place of an LLM-written bank. | ScienceWorld, WebShop | [`sciworld/`](sciworld), [`webshop/`](webshop) |
+
+Each environment folder has its own README with the setup and the exact commands of the paper's configuration.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `xtree/` | The miner: canonicalization, X-Score merging, parameterization, tree and node data. Stdlib + PyYAML. |
+| `configs/` | Mining configs for ScienceWorld and WebShop. The WebArena config is `webarena/configs/gobrowse.yaml`. |
+| `webarena/` | SFT, then offline GRPO on the X-Tree nodes (verl); evaluation with Go-Browse. |
+| `sciworld/` | RLVR with the X-Tree bonus and OPSD with the X-Tree bank, as a patch to RLVMR. |
+| `webshop/` | RLVR with the X-Tree bonus (verl-agent patch) and OPSD with the X-Tree bank (AgentOPSD). |
+| `tests/` | Miner tests on a synthetic corpus. Each environment folder has its own `tests/`. |
+
+## Mined trees
+
+| Environment | Tree | Source trajectories |
+|---|---|---|
+| ScienceWorld | `sciworld/data/xtree_tree.json` (80 skills) | 1,673 AgentTraj-L trajectories |
+| WebShop | `webshop/trees/webshop_xtree.json` (48 nodes) and the node weights `webshop_weights.json` | 1,824 ETO expert trajectories |
+| WebArena | Rebuilt by `webarena/data/build_data.py`; the reference merge log is `webarena/tests/reference_merge_log.json` | 7,974 successful Go-Browse trajectories |
+
+The tests re-mine each tree from its source trajectories and check that the result is identical to the shipped tree.
+
+## Quick start
+
+```bash
+pip install -e ".[test]"
+pytest tests
+```
+
+To mine a tree from your own trajectories, convert them to `xtree.trajectory.Trajectory` records, then run:
+
+```python
+from xtree.config import load_config
+from xtree.pipeline import mine_xtree
+from xtree.trajectory import load_trajectories
+
+lib = mine_xtree(load_trajectories("trajs.jsonl"), dict(load_config("configs/webshop.yaml")))
+lib.save("tree.json")
+```
 
 ## Citation
 
@@ -46,3 +76,4 @@ Sitao Cheng (sitao.cheng@uwaterloo.ca) and Victor Zhong (victor.zhong@uwaterloo.
 ## License
 
 Apache-2.0.
+The patches in `sciworld/` and `webshop/` apply to RLVMR, verl-agent and AgentOPSD, which keep their own licenses.

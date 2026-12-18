@@ -1,0 +1,211 @@
+"""WebArena helpers over the Go-Browse trajectories (HF dataset apurvaga/go-browse-wa).
+
+The dataset is flat: one row per (trajectory, step). A trajectory starts at
+``step_number == 0`` and ends at the row whose ``next_step_idx == -1``. This module
+parses those rows into the Trajectory schema used for mining, maps BrowserGym
+calls to canonical verbs, and replays recorded prompts for offline step scoring.
+"""
+
+from __future__ import annotations
+
+import ast
+import re
+from typing import Any, Dict, List, Optional
+
+
+# WebArena site ports (standard WebArena docker layout). Used to derive a
+# stable task_family ("webarena/<site>").
+PORT2SITE = {
+    "7770": "shopping",
+    "7780": "shopping_admin",
+    "9999": "reddit",
+    "8023": "gitlab",
+    "3000": "map",
+    "8888": "wikipedia",
+}
+
+_URL_PORT_RE = re.compile(r"url='https?://[^'/]*?:(\d+)")
+_GOAL_RE = re.compile(r"#\s*Goal\s*\n(.*?)(?:\n\s*\n|#\s*Current page)", re.DOTALL)
+# Accessibility-tree node line: "[149] link 'Find directions ...', url=..."
+_AX_NODE_RE = re.compile(r"\[(\d+)\]\s+([A-Za-z][A-Za-z0-9_-]*)\s+'((?:[^'\\]|\\.)*)'")
+
+
+# ---------------------------------------------------------------------------
+# Action-string parsing (BrowserGym / WebArena high-level action space)
+# ---------------------------------------------------------------------------
+
+# Map BrowserGym function names to our normalized canonical verbs.
+_VERB_MAP = {
+    "click": "click",
+    "dblclick": "click",
+    "fill": "type",
+    "type": "type",
+    "select_option": "select",
+    "press": "key",
+    "keyboard_press": "key",
+    "hover": "hover",
+    "focus": "focus",
+    "clear": "clear",
+    "scroll": "scroll",
+    "goto": "navigate",
+    "go_back": "navigate",
+    "go_forward": "navigate",
+    "send_msg_to_user": "stop",
+    "report_infeasible": "stop",
+    "noop": "noop",
+    "drag_and_drop": "drag",
+    "upload_file": "upload",
+}
+
+# Functions whose first positional arg is the element bid.
+_BID_FIRST = {
+    "click", "dblclick", "fill", "type", "select_option", "press", "hover",
+    "focus", "clear", "drag_and_drop", "upload_file",
+}
+
+_CALL_RE = re.compile(r"^\s*([a-zA-Z_]\w*)\s*\((.*)\)\s*$", re.DOTALL)
+
+
+def _split_args(inner: str) -> List[Any]:
+    """Parse a call's argument list tolerantly into Python values.
+
+    Tries ast.literal_eval first (handles quoted strings with commas/quotes);
+    falls back to a quote-aware top-level split that strips one layer of
+    quoting.  Returns a list of args (strings/ints)."""
+    inner = inner.strip()
+    if not inner:
+        return []
+    try:
+        val = ast.literal_eval("(" + inner + ",)")
+        return list(val)
+    except Exception:
+        pass
+    # Fallback: split on top-level commas not inside quotes.
+    out: List[Any] = []
+    buf = []
+    quote = None
+    i = 0
+    while i < len(inner):
+        c = inner[i]
+        if quote:
+            if c == "\\" and i + 1 < len(inner):
+                buf.append(inner[i + 1])
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+            else:
+                buf.append(c)
+        else:
+            if c in "'\"":
+                quote = c
+            elif c == ",":
+                out.append("".join(buf).strip())
+                buf = []
+            else:
+                buf.append(c)
+        i += 1
+    if buf:
+        out.append("".join(buf).strip())
+    return out
+
+
+def parse_action_string(s: str) -> Dict[str, Any]:
+    """Parse a BrowserGym action string into a normalized dict.
+
+    Returns {"fn", "verb", "bid", "text", "option", "key", "message", "url",
+    "raw"}.  Missing fields are None.  ``verb`` is the canonical verb used by
+    the canonicalizer; ``fn`` is the original BrowserGym function name.
+    """
+    out: Dict[str, Any] = {
+        "fn": "", "verb": "noop", "bid": None, "text": None, "option": None,
+        "key": None, "message": None, "url": None, "raw": s,
+    }
+    if not s:
+        return out
+    s = s.strip()
+    # Strip a leading ```...``` fence or stray prose if present.
+    m = _CALL_RE.match(s)
+    if not m:
+        # Sometimes the action is bare (no parens) — treat as the verb token.
+        out["fn"] = s.split("(")[0].strip()
+        out["verb"] = _VERB_MAP.get(out["fn"], out["fn"] or "noop")
+        return out
+    fn, inner = m.group(1), m.group(2)
+    args = _split_args(inner)
+    out["fn"] = fn
+    out["verb"] = _VERB_MAP.get(fn, fn)
+
+    def _arg(i: int) -> Optional[Any]:
+        return args[i] if i < len(args) else None
+
+    if fn in _BID_FIRST:
+        b = _arg(0)
+        out["bid"] = str(b) if b is not None else None
+    if fn in ("fill", "type"):
+        out["text"] = _arg(1) if _arg(1) is not None else ""
+    elif fn == "select_option":
+        out["option"] = _arg(1) if _arg(1) is not None else ""
+    elif fn == "press":
+        out["key"] = _arg(1) if _arg(1) is not None else ""
+    elif fn == "goto":
+        out["url"] = _arg(0)
+    elif fn in ("send_msg_to_user", "report_infeasible"):
+        out["message"] = _arg(0) if _arg(0) is not None else ""
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Accessibility-tree parsing
+# ---------------------------------------------------------------------------
+
+def parse_ax_tree(user_content: str) -> Dict[str, Dict[str, str]]:
+    """Build {bid: {"role", "name"}} from a prompt's accessibility tree."""
+    out: Dict[str, Dict[str, str]] = {}
+    for bid, role, name in _AX_NODE_RE.findall(user_content):
+        if bid not in out:  # first occurrence wins
+            out[bid] = {"role": role, "name": name}
+    return out
+
+
+def extract_goal(user_content: str) -> str:
+    m = _GOAL_RE.search(user_content)
+    return m.group(1).strip() if m else ""
+
+
+def site_from_user(user_content: str) -> str:
+    m = _URL_PORT_RE.search(user_content)
+    if m:
+        return PORT2SITE.get(m.group(1), f"port{m.group(1)}")
+    return "unknown"
+
+
+# Map an accessibility-tree role to a canonicalizer-friendly target dict.
+def ax_role_to_target(role: str, name: str, bid: str) -> Dict[str, Any]:
+    r = (role or "").lower()
+    t: Dict[str, Any] = {"id": str(bid), "near_label": name or "", "text": name or ""}
+    if r == "link":
+        t["role_attr"] = "link"
+    elif r in ("button",):
+        t["role_attr"] = "button"
+    elif r == "checkbox":
+        t["role_attr"] = "checkbox"
+    elif r == "radio":
+        t["role_attr"] = "radio"
+    elif r == "tab":
+        t["role_attr"] = "tab"
+    elif r in ("option", "menuitem", "menuitemcheckbox", "menuitemradio"):
+        t["role_attr"] = "option"
+    elif r in ("textbox", "searchbox"):
+        t["tag"] = "input"
+        t["input_type"] = "text"
+    elif r in ("combobox", "listbox"):
+        t["tag"] = "select"
+    else:
+        t["tag"] = r or "element"
+    return t
+
+
+# ---------------------------------------------------------------------------
+# Skill-block injection into a WebArena prompt
+# ---------------------------------------------------------------------------

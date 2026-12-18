@@ -1,0 +1,13 @@
+# X-Tree mining config for ScienceWorld (the tree used in the paper).
+canonicalize:
+  label_max_tokens: 3
+miner:
+  max_skills: 80
+  min_frequency: 5
+  mdl_lambda: 0.5
+  max_skill_len: 8
+  min_families: 2
+  min_success_rate: 0.9
+parameterize:
+  const_min_fraction: 0.8
+  min_occurrences: 3

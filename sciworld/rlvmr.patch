@@ -1,0 +1,187 @@
+diff --git a/RLVMR/code/agent_system/environments/env_manager.py b/RLVMR/code/agent_system/environments/env_manager.py
+index d03a4d4..aec2741 100644
+--- a/RLVMR/code/agent_system/environments/env_manager.py
++++ b/RLVMR/code/agent_system/environments/env_manager.py
+@@ -355,7 +355,7 @@ class SciWorldEnvironmentManager(EnvironmentManagerBase):
+             batch_item = total_batch_list[batch_idx][i]
+             if batch_item['active_masks']:
+                 info = total_infos[batch_idx][i]
+-                won_value = float(info['won'])
++                won_value = float(info['score'] >= 100)  # genuine success
+                 success['success_rate'].append(won_value)
+                 return
+ 
+diff --git a/RLVMR/code/agent_system/environments/env_package/sciworld/envs.py b/RLVMR/code/agent_system/environments/env_package/sciworld/envs.py
+index 589aaa9..4ba94a3 100644
+--- a/RLVMR/code/agent_system/environments/env_package/sciworld/envs.py
++++ b/RLVMR/code/agent_system/environments/env_package/sciworld/envs.py
+@@ -8,9 +8,11 @@ import random
+ from typing import Union
+ from itertools import product
+ 
+-def compute_reward(info, multi_modal=False):
+-    reward = 10.0 * float(info['won'])
+-    return reward
++def compute_reward(info, done):
++    # genuine success: 10 on a full score, -1 on an irreversible violation (score < 0)
++    if not done:
++        return 0.0
++    return 10.0 * float(info['score'] >= 100) - float(info['score'] < 0)
+ 
+ def _worker(remote, seed, task_nums, simplifications_preset, env_step_limit, jar_path, split=None, variations_idx=None):
+     from scienceworld import ScienceWorldEnv
+@@ -36,7 +38,7 @@ def _worker(remote, seed, task_nums, simplifications_preset, env_step_limit, jar
+                 isCompleted = done
+                 prev_score = info['score']
+                 info["won"] = isCompleted and info["score"] > 0
+-                reward = compute_reward(info)
++                reward = compute_reward(info, isCompleted)
+                 remote.send((observation, reward, isCompleted, info))
+             elif cmd == 'reset':
+                 if data is None:
+diff --git a/RLVMR/code/agent_system/multi_turn_rollout/rollout_loop.py b/RLVMR/code/agent_system/multi_turn_rollout/rollout_loop.py
+index 9b5f7ac..ce666c9 100644
+--- a/RLVMR/code/agent_system/multi_turn_rollout/rollout_loop.py
++++ b/RLVMR/code/agent_system/multi_turn_rollout/rollout_loop.py
+@@ -11,7 +11,7 @@ from agent_system.multi_turn_rollout.utils import process_image, to_list_of_dict
+ from agent_system.environments import EnvironmentManagerBase
+ from typing import List, Dict, Tuple, Any, Optional, Union
+ 
+-from rlvmr import core_rlvmr
++from rlvmr import core_rlvmr, xtree_reward
+ 
+ class TrajectoryCollector:
+     def __init__(self, config, tokenizer: PreTrainedTokenizer, processor=None):
+@@ -114,7 +114,7 @@ class TrajectoryCollector:
+                                                                             max_length=self.config.data.max_prompt_length,
+                                                                             pad_token_id=self.tokenizer.pad_token_id,
+                                                                             left_pad=True,
+-                                                                            truncation='error')
++                                                                            truncation='left')  # keep the latest turns
+         
+         
+     
+@@ -355,6 +355,9 @@ class TrajectoryCollector:
+                 batch.non_tensor_batch['is_action_valid'] = np.ones(batch_size, dtype=bool)
+ 
+             batch.non_tensor_batch['action_available'] = np.array([info['action_available'] for info in infos], dtype=bool)
++            # task score after this step, for the X-Tree progress gate
++            batch.non_tensor_batch['task_score'] = np.array(
++                [float(info.get('task_score', info.get('score', 0.0)) or 0.0) for info in infos], dtype=np.float32)
+ 
+             # Create reward tensor, only assign rewards for active environments
+             episode_rewards += torch_to_numpy(rewards) * torch_to_numpy(active_masks)
+@@ -495,7 +498,18 @@ class TrajectoryCollector:
+         assert len(total_batch_list) == len(total_traj_uid)
+ 
+         # add rlvmr rewards into total_batch_list
+-        if self.config.algorithm.rlvmr.enable:
++        if self.config.algorithm.rlvmr.enable and self.config.algorithm.rlvmr.reward_type == "xtree":
++            scope = self.config.algorithm.rlvmr.xtree.lambda_scope  # batch (1.5B runs) | episode (3B / 7B runs)
++            assert scope in ("batch", "episode"), scope
++            if scope == "batch":  # one weight from the win rate of the whole batch
++                groups = np.zeros(len(total_traj_uid), dtype=np.int64)
++            else:  # each rollout's weight from its own outcome (traj_uid is one id per episode)
++                groups = total_traj_uid
++            total_batch_list = xtree_reward.process_trajectory_xtree_rewards(
++                trajectory_list=total_batch_list, config=self.config, episode_rewards=total_episode_rewards,
++                groups=groups,
++            )
++        elif self.config.algorithm.rlvmr.enable:
+             total_batch_list = core_rlvmr.process_trajectory_rlvmr_rewards(
+                 trajectory_list=total_batch_list, config=self.config, episode_rewards=total_episode_rewards
+             )
+diff --git a/RLVMR/code/verl/trainer/config/ppo_trainer.yaml b/RLVMR/code/verl/trainer/config/ppo_trainer.yaml
+index 4a694c3..fd045c8 100644
+--- a/RLVMR/code/verl/trainer/config/ppo_trainer.yaml
++++ b/RLVMR/code/verl/trainer/config/ppo_trainer.yaml
+@@ -40,6 +40,9 @@ actor_rollout_ref:
+     use_torch_compile: True # False to disable torch compile
+     kl_loss_coef: 0.001 # for grpo
+     kl_loss_type: low_var_kl # for grpo
++    opsd_coef: 0.0 # OPSD distillation weight (used when algorithm.opsd.enable)
++    opsd_gate_beta: 5.0 # token gate sigmoid(beta * (delta - tau))
++    opsd_gate_tau: 0.1
+     ppo_epochs: 1
+     shuffle: False
+     ulysses_sequence_parallel_size: 1 # sp size
+@@ -192,6 +195,16 @@ algorithm:
+     reflection_reward: 1.0 
+     step_advantage_w: 0.5
+     mode: "mean_std_norm"  # "mean_norm" or "mean_std_norm"
++    reward_type: meta  # meta (RLVMR tags) | xtree (X-Tree skill bonus)
++    xtree:
++      tree: ""  # compact X-Tree json
++      gamma: 0.5  # b_v = 1 + gamma * d_v
++      lambda0: 0.75
++      w_ref: 0.4
++      lambda_scope: episode  # batch | episode: win rate w of the whole batch or of the rollout itself
++  opsd:
++    enable: False
++    skills_dir: ""  # rendered skill bank
+   filter_groups: # DAPO from https://arxiv.org/abs/2503.14476
+     enable: False
+     max_num_gen_batches: 10
+diff --git a/RLVMR/code/verl/trainer/ppo/ray_trainer.py b/RLVMR/code/verl/trainer/ppo/ray_trainer.py
+index c97bcd3..a3387b8 100644
+--- a/RLVMR/code/verl/trainer/ppo/ray_trainer.py
++++ b/RLVMR/code/verl/trainer/ppo/ray_trainer.py
+@@ -314,6 +314,11 @@ class RayPPOTrainer(object):
+         # assert torch.cuda.is_available(), 'cuda must be available on driver'
+ 
+         self.tokenizer = tokenizer
++        # OPSD skill bank (algorithm.opsd.enable)
++        self.opsd_provider = None
++        if config.algorithm.opsd.enable:
++            from verl.trainer.ppo.opsd_utils import SkillProvider
++            self.opsd_provider = SkillProvider(config.algorithm.opsd.skills_dir)
+         self.processor = processor
+         self.config = config
+         self.reward_fn = reward_fn
+@@ -969,6 +974,15 @@ class RayPPOTrainer(object):
+                             ref_log_prob = self.ref_policy_wg.compute_ref_log_prob(batch)
+                             batch = batch.union(ref_log_prob)
+ 
++                    # OPSD teacher: the reference worker scores the same responses with the skill card in the prompt
++                    if self.opsd_provider is not None:
++                        with _timer('opsd_teacher', timing_raw):
++                            from verl.trainer.ppo.opsd_utils import build_teacher_batch
++                            teacher_batch = build_teacher_batch(batch, self.opsd_provider, self.tokenizer,
++                                                                self.config.data.max_prompt_length)
++                            t_out = self.ref_policy_wg.compute_ref_log_prob(teacher_batch)
++                            batch.batch['teacher_log_prob'] = t_out.batch['ref_log_prob']
++
+                     # compute values
+                     if self.use_critic:
+                         with _timer('values', timing_raw):
+diff --git a/RLVMR/code/verl/workers/actor/dp_actor.py b/RLVMR/code/verl/workers/actor/dp_actor.py
+index 34333ac..6f38dc4 100644
+--- a/RLVMR/code/verl/workers/actor/dp_actor.py
++++ b/RLVMR/code/verl/workers/actor/dp_actor.py
+@@ -241,6 +241,8 @@ class DataParallelPPOActor(BasePPOActor):
+         select_keys = ['responses', 'input_ids', 'attention_mask', 'position_ids', 'old_log_probs', 'advantages']
+         if self.config.use_kl_loss:
+             select_keys.append('ref_log_prob')
++        if 'teacher_log_prob' in data.batch.keys():
++            select_keys.append('teacher_log_prob')
+         batch = data.select(batch_keys=select_keys).batch
+         has_multi_modal_inputs = 'multi_modal_inputs' in data.non_tensor_batch.keys()
+ 
+@@ -324,6 +326,17 @@ class DataParallelPPOActor(BasePPOActor):
+                         metrics['actor/kl_loss'] = kl_loss.detach().item()
+                         metrics['actor/kl_coef'] = self.config.kl_loss_coef
+ 
++                    # OPSD: distill toward the skill-conditioned teacher
++                    if 'teacher_log_prob' in data:
++                        from verl.trainer.ppo.opsd_utils import compute_opsd_loss
++                        assert self.config.opsd_coef > 0, "OPSD is enabled but actor.opsd_coef is 0"
++                        opsd_loss, opsd_metrics = compute_opsd_loss(
++                            student_log_probs=log_prob, teacher_log_probs=data['teacher_log_prob'],
++                            response_mask=response_mask, gate_beta=self.config.opsd_gate_beta,
++                            gate_tau=self.config.opsd_gate_tau)
++                        policy_loss = policy_loss + opsd_loss * self.config.opsd_coef
++                        metrics.update(opsd_metrics)
++
+                     if self.config.use_dynamic_bsz:
+                         # relative to the dynamic bsz
+                         loss = policy_loss * (len(data) / self.config.ppo_mini_batch_size)

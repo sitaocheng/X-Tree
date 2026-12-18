@@ -1,0 +1,4493 @@
+[
+{
+"step": 1,
+"new_id": "S0",
+"left": "click<link>",
+"right": "click<link>",
+"primitive_keys": [
+"click<link>",
+"click<link>"
+],
+"freq": 3066,
+"succ_rate": 1.0,
+"score": 6132.0,
+"dl_gain": 3064.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 2,
+"new_id": "S1",
+"left": "type<text_input>",
+"right": "click<button>",
+"primitive_keys": [
+"type<text_input>",
+"click<button>"
+],
+"freq": 828,
+"succ_rate": 1.0,
+"score": 1656.0,
+"dl_gain": 826.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 3,
+"new_id": "S2",
+"left": "scroll<element>",
+"right": "scroll<element>",
+"primitive_keys": [
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 641,
+"succ_rate": 1.0,
+"score": 1282.0,
+"dl_gain": 639.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 4,
+"new_id": "S3",
+"left": "type<text_input>",
+"right": "S1",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 411,
+"succ_rate": 1.0,
+"score": 1233.0,
+"dl_gain": 409.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 5,
+"new_id": "S4",
+"left": "S0",
+"right": "click<link>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 372,
+"succ_rate": 1.0,
+"score": 1116.0,
+"dl_gain": 370.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 6,
+"new_id": "S5",
+"left": "click<button>",
+"right": "click<button>",
+"primitive_keys": [
+"click<button>",
+"click<button>"
+],
+"freq": 552,
+"succ_rate": 1.0,
+"score": 1104.0,
+"dl_gain": 550.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 7,
+"new_id": "S6",
+"left": "click<element>",
+"right": "click<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>"
+],
+"freq": 510,
+"succ_rate": 1.0,
+"score": 1020.0,
+"dl_gain": 508.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 8,
+"new_id": "S7",
+"left": "click<link>",
+"right": "S3",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 223,
+"succ_rate": 1.0,
+"score": 892.0,
+"dl_gain": 220.8,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 9,
+"new_id": "S8",
+"left": "click<button>",
+"right": "click<link>",
+"primitive_keys": [
+"click<button>",
+"click<link>"
+],
+"freq": 363,
+"succ_rate": 1.0,
+"score": 726.0,
+"dl_gain": 361.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 10,
+"new_id": "S9",
+"left": "S0",
+"right": "S0",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 147,
+"succ_rate": 1.0,
+"score": 588.0,
+"dl_gain": 144.8,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 11,
+"new_id": "S10",
+"left": "S2",
+"right": "S2",
+"primitive_keys": [
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 109,
+"succ_rate": 1.0,
+"score": 436.0,
+"dl_gain": 106.8,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 12,
+"new_id": "S11",
+"left": "type<text_input>",
+"right": "type<text_input>",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 213,
+"succ_rate": 1.0,
+"score": 426.0,
+"dl_gain": 211.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 13,
+"new_id": "S12",
+"left": "S0",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>"
+],
+"freq": 129,
+"succ_rate": 1.0,
+"score": 387.0,
+"dl_gain": 127.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 14,
+"new_id": "S13",
+"left": "select<select>",
+"right": "click<button>",
+"primitive_keys": [
+"select<select>",
+"click<button>"
+],
+"freq": 184,
+"succ_rate": 1.0,
+"score": 368.0,
+"dl_gain": 182.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 15,
+"new_id": "S14",
+"left": "S11",
+"right": "S13",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"select<select>",
+"click<button>"
+],
+"freq": 108,
+"succ_rate": 1.0,
+"score": 432.0,
+"dl_gain": 105.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 16,
+"new_id": "S15",
+"left": "click<link>",
+"right": "S14",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"select<select>",
+"click<button>"
+],
+"freq": 85,
+"succ_rate": 1.0,
+"score": 425.0,
+"dl_gain": 82.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 17,
+"new_id": "S16",
+"left": "S6",
+"right": "S6",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>"
+],
+"freq": 81,
+"succ_rate": 1.0,
+"score": 324.0,
+"dl_gain": 78.8,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 18,
+"new_id": "S17",
+"left": "navigate<element>",
+"right": "click<link>",
+"primitive_keys": [
+"navigate<element>",
+"click<link>"
+],
+"freq": 150,
+"succ_rate": 1.0,
+"score": 300.0,
+"dl_gain": 148.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 19,
+"new_id": "S18",
+"left": "S2",
+"right": "scroll<element>",
+"primitive_keys": [
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 86,
+"succ_rate": 1.0,
+"score": 258.0,
+"dl_gain": 84.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 20,
+"new_id": "S19",
+"left": "S5",
+"right": "S5",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<button>",
+"click<button>"
+],
+"freq": 63,
+"succ_rate": 1.0,
+"score": 252.0,
+"dl_gain": 60.8,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 21,
+"new_id": "S20",
+"left": "click<link>",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<button>"
+],
+"freq": 124,
+"succ_rate": 1.0,
+"score": 248.0,
+"dl_gain": 122.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 22,
+"new_id": "S21",
+"left": "type<text_input>",
+"right": "key<text_input>",
+"primitive_keys": [
+"type<text_input>",
+"key<text_input>"
+],
+"freq": 123,
+"succ_rate": 1.0,
+"score": 246.0,
+"dl_gain": 121.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 23,
+"new_id": "S22",
+"left": "S0",
+"right": "S4",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 46,
+"succ_rate": 1.0,
+"score": 230.0,
+"dl_gain": 43.5,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 24,
+"new_id": "S23",
+"left": "type<select>",
+"right": "click<button>",
+"primitive_keys": [
+"type<select>",
+"click<button>"
+],
+"freq": 107,
+"succ_rate": 1.0,
+"score": 214.0,
+"dl_gain": 105.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 25,
+"new_id": "S24",
+"left": "S6",
+"right": "click<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>"
+],
+"freq": 69,
+"succ_rate": 1.0,
+"score": 207.0,
+"dl_gain": 67.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 26,
+"new_id": "S25",
+"left": "clear<text_input>",
+"right": "S1",
+"primitive_keys": [
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 68,
+"succ_rate": 1.0,
+"score": 204.0,
+"dl_gain": 66.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 27,
+"new_id": "S26",
+"left": "S0",
+"right": "S1",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 51,
+"succ_rate": 1.0,
+"score": 204.0,
+"dl_gain": 48.8,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 28,
+"new_id": "S27",
+"left": "navigate<element>",
+"right": "navigate<element>",
+"primitive_keys": [
+"navigate<element>",
+"navigate<element>"
+],
+"freq": 100,
+"succ_rate": 1.0,
+"score": 200.0,
+"dl_gain": 98.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 29,
+"new_id": "S28",
+"left": "S0",
+"right": "S5",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"click<button>"
+],
+"freq": 48,
+"succ_rate": 1.0,
+"score": 192.0,
+"dl_gain": 45.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 30,
+"new_id": "S29",
+"left": "click<listitem>",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<listitem>",
+"click<listitem>"
+],
+"freq": 94,
+"succ_rate": 1.0,
+"score": 188.0,
+"dl_gain": 92.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 31,
+"new_id": "S30",
+"left": "S0",
+"right": "S3",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 37,
+"succ_rate": 1.0,
+"score": 185.0,
+"dl_gain": 34.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 32,
+"new_id": "S31",
+"left": "type<text_input>",
+"right": "S3",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 44,
+"succ_rate": 1.0,
+"score": 176.0,
+"dl_gain": 41.8,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 33,
+"new_id": "S32",
+"left": "click<element>",
+"right": "click<link>",
+"primitive_keys": [
+"click<element>",
+"click<link>"
+],
+"freq": 85,
+"succ_rate": 1.0,
+"score": 170.0,
+"dl_gain": 83.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 34,
+"new_id": "S33",
+"left": "type<select>",
+"right": "S8",
+"primitive_keys": [
+"type<select>",
+"click<button>",
+"click<link>"
+],
+"freq": 53,
+"succ_rate": 1.0,
+"score": 159.0,
+"dl_gain": 51.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 35,
+"new_id": "S34",
+"left": "type<select>",
+"right": "S5",
+"primitive_keys": [
+"type<select>",
+"click<button>",
+"click<button>"
+],
+"freq": 52,
+"succ_rate": 1.0,
+"score": 156.0,
+"dl_gain": 50.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 36,
+"new_id": "S35",
+"left": "click<labeltext>",
+"right": "click<labeltext>",
+"primitive_keys": [
+"click<labeltext>",
+"click<labeltext>"
+],
+"freq": 77,
+"succ_rate": 1.0,
+"score": 154.0,
+"dl_gain": 75.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 37,
+"new_id": "S36",
+"left": "click<link>",
+"right": "S8",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<link>"
+],
+"freq": 51,
+"succ_rate": 1.0,
+"score": 153.0,
+"dl_gain": 49.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 38,
+"new_id": "S37",
+"left": "click<select>",
+"right": "click<option>",
+"primitive_keys": [
+"click<select>",
+"click<option>"
+],
+"freq": 68,
+"succ_rate": 1.0,
+"score": 136.0,
+"dl_gain": 66.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 39,
+"new_id": "S38",
+"left": "click<link>",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<link>",
+"scroll<element>"
+],
+"freq": 68,
+"succ_rate": 1.0,
+"score": 136.0,
+"dl_gain": 66.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 40,
+"new_id": "S39",
+"left": "S0",
+"right": "S8",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"click<link>"
+],
+"freq": 34,
+"succ_rate": 1.0,
+"score": 136.0,
+"dl_gain": 31.8,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 41,
+"new_id": "S40",
+"left": "click<element>",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<element>",
+"navigate<element>"
+],
+"freq": 66,
+"succ_rate": 1.0,
+"score": 132.0,
+"dl_gain": 64.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 42,
+"new_id": "S41",
+"left": "click<link>",
+"right": "S1",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 44,
+"succ_rate": 1.0,
+"score": 132.0,
+"dl_gain": 42.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 43,
+"new_id": "S42",
+"left": "click<link>",
+"right": "S10",
+"primitive_keys": [
+"click<link>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 26,
+"succ_rate": 1.0,
+"score": 130.0,
+"dl_gain": 23.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 44,
+"new_id": "S43",
+"left": "S5",
+"right": "click<button>",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<button>"
+],
+"freq": 43,
+"succ_rate": 1.0,
+"score": 129.0,
+"dl_gain": 41.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 45,
+"new_id": "S44",
+"left": "S6",
+"right": "click<link>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 42,
+"succ_rate": 1.0,
+"score": 126.0,
+"dl_gain": 40.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 46,
+"new_id": "S45",
+"left": "focus<text_input>",
+"right": "key<text_input>",
+"primitive_keys": [
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 61,
+"succ_rate": 1.0,
+"score": 122.0,
+"dl_gain": 59.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 47,
+"new_id": "S46",
+"left": "S0",
+"right": "S45",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 32,
+"succ_rate": 1.0,
+"score": 128.0,
+"dl_gain": 29.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 48,
+"new_id": "S47",
+"left": "S24",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"navigate<element>"
+],
+"freq": 28,
+"succ_rate": 1.0,
+"score": 112.0,
+"dl_gain": 25.8,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 49,
+"new_id": "S48",
+"left": "click<checkbox>",
+"right": "click<button>",
+"primitive_keys": [
+"click<checkbox>",
+"click<button>"
+],
+"freq": 54,
+"succ_rate": 1.0,
+"score": 108.0,
+"dl_gain": 52.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 50,
+"new_id": "S49",
+"left": "S11",
+"right": "S37",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"click<select>",
+"click<option>"
+],
+"freq": 27,
+"succ_rate": 1.0,
+"score": 108.0,
+"dl_gain": 24.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 51,
+"new_id": "S50",
+"left": "S9",
+"right": "S0",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 108.0,
+"dl_gain": 15.2,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 52,
+"new_id": "S51",
+"left": "S6",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"navigate<element>"
+],
+"freq": 35,
+"succ_rate": 1.0,
+"score": 105.0,
+"dl_gain": 33.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 53,
+"new_id": "S52",
+"left": "S49",
+"right": "click<button>",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"click<select>",
+"click<option>",
+"click<button>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 100.0,
+"dl_gain": 17.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 54,
+"new_id": "S53",
+"left": "click<link>",
+"right": "S18",
+"primitive_keys": [
+"click<link>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 96.0,
+"dl_gain": 21.8,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 55,
+"new_id": "S54",
+"left": "S29",
+"right": "S29",
+"primitive_keys": [
+"click<listitem>",
+"click<listitem>",
+"click<listitem>",
+"click<listitem>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 96.0,
+"dl_gain": 21.8,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 56,
+"new_id": "S55",
+"left": "S16",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"navigate<element>"
+],
+"freq": 19,
+"succ_rate": 1.0,
+"score": 95.0,
+"dl_gain": 16.5,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 57,
+"new_id": "S56",
+"left": "click<link>",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<link>",
+"click<listitem>"
+],
+"freq": 46,
+"succ_rate": 1.0,
+"score": 92.0,
+"dl_gain": 44.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 58,
+"new_id": "S57",
+"left": "click<option>",
+"right": "click<link>",
+"primitive_keys": [
+"click<option>",
+"click<link>"
+],
+"freq": 46,
+"succ_rate": 1.0,
+"score": 92.0,
+"dl_gain": 44.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 59,
+"new_id": "S58",
+"left": "S23",
+"right": "S0",
+"primitive_keys": [
+"type<select>",
+"click<button>",
+"click<link>",
+"click<link>"
+],
+"freq": 23,
+"succ_rate": 1.0,
+"score": 92.0,
+"dl_gain": 20.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 60,
+"new_id": "S59",
+"left": "S10",
+"right": "scroll<element>",
+"primitive_keys": [
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 90.0,
+"dl_gain": 15.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 61,
+"new_id": "S60",
+"left": "click<link>",
+"right": "S52",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<select>",
+"click<option>",
+"click<button>"
+],
+"freq": 15,
+"succ_rate": 1.0,
+"score": 90.0,
+"dl_gain": 12.2,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 62,
+"new_id": "S61",
+"left": "click<link>",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<link>",
+"navigate<element>"
+],
+"freq": 42,
+"succ_rate": 1.0,
+"score": 84.0,
+"dl_gain": 40.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 63,
+"new_id": "S62",
+"left": "S0",
+"right": "click<cell>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<cell>"
+],
+"freq": 28,
+"succ_rate": 1.0,
+"score": 84.0,
+"dl_gain": 26.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 64,
+"new_id": "S63",
+"left": "type<text_input>",
+"right": "key<search>",
+"primitive_keys": [
+"type<text_input>",
+"key<search>"
+],
+"freq": 39,
+"succ_rate": 1.0,
+"score": 78.0,
+"dl_gain": 37.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 65,
+"new_id": "S64",
+"left": "S1",
+"right": "click<link>",
+"primitive_keys": [
+"type<text_input>",
+"click<button>",
+"click<link>"
+],
+"freq": 25,
+"succ_rate": 1.0,
+"score": 75.0,
+"dl_gain": 23.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 66,
+"new_id": "S65",
+"left": "click<link>",
+"right": "S54",
+"primitive_keys": [
+"click<link>",
+"click<listitem>",
+"click<listitem>",
+"click<listitem>",
+"click<listitem>"
+],
+"freq": 15,
+"succ_rate": 1.0,
+"score": 75.0,
+"dl_gain": 12.5,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 67,
+"new_id": "S66",
+"left": "S21",
+"right": "click<link>",
+"primitive_keys": [
+"type<text_input>",
+"key<text_input>",
+"click<link>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 72.0,
+"dl_gain": 22.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 68,
+"new_id": "S67",
+"left": "S0",
+"right": "S11",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 72.0,
+"dl_gain": 15.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 69,
+"new_id": "S68",
+"left": "navigate<element>",
+"right": "scroll<element>",
+"primitive_keys": [
+"navigate<element>",
+"scroll<element>"
+],
+"freq": 35,
+"succ_rate": 1.0,
+"score": 70.0,
+"dl_gain": 33.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 70,
+"new_id": "S69",
+"left": "S4",
+"right": "S1",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 70.0,
+"dl_gain": 11.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 71,
+"new_id": "S70",
+"left": "S9",
+"right": "S4",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 70.0,
+"dl_gain": 6.9,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 72,
+"new_id": "S71",
+"left": "click<option>",
+"right": "click<option>",
+"primitive_keys": [
+"click<option>",
+"click<option>"
+],
+"freq": 33,
+"succ_rate": 1.0,
+"score": 66.0,
+"dl_gain": 31.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 73,
+"new_id": "S72",
+"left": "S37",
+"right": "select<select>",
+"primitive_keys": [
+"click<select>",
+"click<option>",
+"select<select>"
+],
+"freq": 22,
+"succ_rate": 1.0,
+"score": 66.0,
+"dl_gain": 20.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 74,
+"new_id": "S73",
+"left": "click<link>",
+"right": "S19",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<button>",
+"click<button>",
+"click<button>"
+],
+"freq": 13,
+"succ_rate": 1.0,
+"score": 65.0,
+"dl_gain": 10.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 75,
+"new_id": "S74",
+"left": "S35",
+"right": "S35",
+"primitive_keys": [
+"click<labeltext>",
+"click<labeltext>",
+"click<labeltext>",
+"click<labeltext>"
+],
+"freq": 16,
+"succ_rate": 1.0,
+"score": 64.0,
+"dl_gain": 13.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 76,
+"new_id": "S75",
+"left": "click<button>",
+"right": "S1",
+"primitive_keys": [
+"click<button>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 63.0,
+"dl_gain": 19.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 77,
+"new_id": "S76",
+"left": "focus<text_input>",
+"right": "S1",
+"primitive_keys": [
+"focus<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 63.0,
+"dl_gain": 19.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 78,
+"new_id": "S77",
+"left": "click<link>",
+"right": "S2",
+"primitive_keys": [
+"click<link>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 63.0,
+"dl_gain": 19.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 79,
+"new_id": "S78",
+"left": "click<link>",
+"right": "click<tab>",
+"primitive_keys": [
+"click<link>",
+"click<tab>"
+],
+"freq": 31,
+"succ_rate": 1.0,
+"score": 62.0,
+"dl_gain": 29.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 80,
+"new_id": "S79",
+"left": "click<link>",
+"right": "click<element>",
+"primitive_keys": [
+"click<link>",
+"click<element>"
+],
+"freq": 30,
+"succ_rate": 1.0,
+"score": 60.0,
+"dl_gain": 28.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 81,
+"new_id": "S80",
+"left": "navigate<element>",
+"right": "S0",
+"primitive_keys": [
+"navigate<element>",
+"click<link>",
+"click<link>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 60.0,
+"dl_gain": 18.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 82,
+"new_id": "S81",
+"left": "S8",
+"right": "click<button>",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"click<button>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 60.0,
+"dl_gain": 18.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 83,
+"new_id": "S82",
+"left": "S10",
+"right": "S2",
+"primitive_keys": [
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 60.0,
+"dl_gain": 7.2,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 84,
+"new_id": "S83",
+"left": "click<element>",
+"right": "S0",
+"primitive_keys": [
+"click<element>",
+"click<link>",
+"click<link>"
+],
+"freq": 19,
+"succ_rate": 1.0,
+"score": 57.0,
+"dl_gain": 17.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 85,
+"new_id": "S84",
+"left": "S17",
+"right": "S17",
+"primitive_keys": [
+"navigate<element>",
+"click<link>",
+"navigate<element>",
+"click<link>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 56.0,
+"dl_gain": 11.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 86,
+"new_id": "S85",
+"left": "S67",
+"right": "S3",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 56.0,
+"dl_gain": 4.9,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 87,
+"new_id": "S86",
+"left": "S7",
+"right": "S46",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>",
+"click<link>",
+"click<link>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 56.0,
+"dl_gain": 3.6,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 88,
+"new_id": "S87",
+"left": "click<link>",
+"right": "type<text_input>",
+"primitive_keys": [
+"click<link>",
+"type<text_input>"
+],
+"freq": 27,
+"succ_rate": 1.0,
+"score": 54.0,
+"dl_gain": 25.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 89,
+"new_id": "S88",
+"left": "S0",
+"right": "type<text_input>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 54.0,
+"dl_gain": 16.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 90,
+"new_id": "S89",
+"left": "click<button>",
+"right": "S0",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"click<link>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 54.0,
+"dl_gain": 16.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 91,
+"new_id": "S90",
+"left": "scroll<element>",
+"right": "click<link>",
+"primitive_keys": [
+"scroll<element>",
+"click<link>"
+],
+"freq": 26,
+"succ_rate": 1.0,
+"score": 52.0,
+"dl_gain": 24.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 92,
+"new_id": "S91",
+"left": "S42",
+"right": "S2",
+"primitive_keys": [
+"click<link>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 49.0,
+"dl_gain": 3.9,
+"level": 4,
+"n_families": 3
+},
+{
+"step": 93,
+"new_id": "S92",
+"left": "select<select>",
+"right": "select<select>",
+"primitive_keys": [
+"select<select>",
+"select<select>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 48.0,
+"dl_gain": 22.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 94,
+"new_id": "S93",
+"left": "click<link>",
+"right": "click<heading>",
+"primitive_keys": [
+"click<link>",
+"click<heading>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 48.0,
+"dl_gain": 22.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 95,
+"new_id": "S94",
+"left": "click<checkbox>",
+"right": "click<checkbox>",
+"primitive_keys": [
+"click<checkbox>",
+"click<checkbox>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 48.0,
+"dl_gain": 22.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 96,
+"new_id": "S95",
+"left": "click<radio>",
+"right": "click<labeltext>",
+"primitive_keys": [
+"click<radio>",
+"click<labeltext>"
+],
+"freq": 24,
+"succ_rate": 1.0,
+"score": 48.0,
+"dl_gain": 22.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 97,
+"new_id": "S96",
+"left": "S16",
+"right": "S40",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"navigate<element>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 48.0,
+"dl_gain": 5.2,
+"level": 3,
+"n_families": 5
+},
+{
+"step": 98,
+"new_id": "S97",
+"left": "click<link>",
+"right": "S5",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<button>"
+],
+"freq": 15,
+"succ_rate": 1.0,
+"score": 45.0,
+"dl_gain": 13.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 99,
+"new_id": "S98",
+"left": "S63",
+"right": "S0",
+"primitive_keys": [
+"type<text_input>",
+"key<search>",
+"click<link>",
+"click<link>"
+],
+"freq": 11,
+"succ_rate": 1.0,
+"score": 44.0,
+"dl_gain": 8.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 100,
+"new_id": "S99",
+"left": "S4",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<button>"
+],
+"freq": 11,
+"succ_rate": 1.0,
+"score": 44.0,
+"dl_gain": 8.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 101,
+"new_id": "S100",
+"left": "click<element>",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<element>",
+"scroll<element>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 19.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 102,
+"new_id": "S101",
+"left": "click<link>",
+"right": "click<checkbox>",
+"primitive_keys": [
+"click<link>",
+"click<checkbox>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 19.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 103,
+"new_id": "S102",
+"left": "click<listitem>",
+"right": "click<link>",
+"primitive_keys": [
+"click<listitem>",
+"click<link>"
+],
+"freq": 21,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 19.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 104,
+"new_id": "S103",
+"left": "S0",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"navigate<element>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 12.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 105,
+"new_id": "S104",
+"left": "scroll<element>",
+"right": "S38",
+"primitive_keys": [
+"scroll<element>",
+"click<link>",
+"scroll<element>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 12.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 106,
+"new_id": "S105",
+"left": "S12",
+"right": "S31",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 42.0,
+"dl_gain": 2.9,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 107,
+"new_id": "S106",
+"left": "click<link>",
+"right": "click<cell>",
+"primitive_keys": [
+"click<link>",
+"click<cell>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 18.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 108,
+"new_id": "S107",
+"left": "type<element>",
+"right": "type<element>",
+"primitive_keys": [
+"type<element>",
+"type<element>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 18.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 109,
+"new_id": "S108",
+"left": "click<button>",
+"right": "click<option>",
+"primitive_keys": [
+"click<button>",
+"click<option>"
+],
+"freq": 20,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 18.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 110,
+"new_id": "S109",
+"left": "S24",
+"right": "click<link>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 7.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 111,
+"new_id": "S110",
+"left": "S37",
+"right": "S13",
+"primitive_keys": [
+"click<select>",
+"click<option>",
+"select<select>",
+"click<button>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 7.8,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 112,
+"new_id": "S111",
+"left": "S21",
+"right": "S0",
+"primitive_keys": [
+"type<text_input>",
+"key<text_input>",
+"click<link>",
+"click<link>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 7.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 113,
+"new_id": "S112",
+"left": "S34",
+"right": "click<link>",
+"primitive_keys": [
+"type<select>",
+"click<button>",
+"click<button>",
+"click<link>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 7.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 114,
+"new_id": "S113",
+"left": "click<link>",
+"right": "S74",
+"primitive_keys": [
+"click<link>",
+"click<labeltext>",
+"click<labeltext>",
+"click<labeltext>",
+"click<labeltext>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 5.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 115,
+"new_id": "S114",
+"left": "click<link>",
+"right": "S31",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 5.5,
+"level": 4,
+"n_families": 3
+},
+{
+"step": 116,
+"new_id": "S115",
+"left": "S26",
+"right": "click<cell>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"click<button>",
+"click<cell>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 40.0,
+"dl_gain": 5.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 117,
+"new_id": "S116",
+"left": "S0",
+"right": "type<element>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<element>"
+],
+"freq": 13,
+"succ_rate": 1.0,
+"score": 39.0,
+"dl_gain": 11.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 118,
+"new_id": "S117",
+"left": "click<heading>",
+"right": "click<heading>",
+"primitive_keys": [
+"click<heading>",
+"click<heading>"
+],
+"freq": 19,
+"succ_rate": 1.0,
+"score": 38.0,
+"dl_gain": 17.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 119,
+"new_id": "S118",
+"left": "focus<link>",
+"right": "focus<link>",
+"primitive_keys": [
+"focus<link>",
+"focus<link>"
+],
+"freq": 19,
+"succ_rate": 1.0,
+"score": 38.0,
+"dl_gain": 17.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 120,
+"new_id": "S119",
+"left": "scroll<element>",
+"right": "navigate<element>",
+"primitive_keys": [
+"scroll<element>",
+"navigate<element>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 16.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 121,
+"new_id": "S120",
+"left": "type<text_input>",
+"right": "click<option>",
+"primitive_keys": [
+"type<text_input>",
+"click<option>"
+],
+"freq": 18,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 16.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 122,
+"new_id": "S121",
+"left": "click<link>",
+"right": "S11",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 10.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 123,
+"new_id": "S122",
+"left": "S0",
+"right": "click<element>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<element>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 10.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 124,
+"new_id": "S123",
+"left": "navigate<element>",
+"right": "S2",
+"primitive_keys": [
+"navigate<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 10.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 125,
+"new_id": "S124",
+"left": "type<element>",
+"right": "S3",
+"primitive_keys": [
+"type<element>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 6.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 126,
+"new_id": "S125",
+"left": "S8",
+"right": "S8",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"click<button>",
+"click<link>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 6.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 127,
+"new_id": "S126",
+"left": "S0",
+"right": "S31",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 3.2,
+"level": 4,
+"n_families": 3
+},
+{
+"step": 128,
+"new_id": "S127",
+"left": "S12",
+"right": "S3",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 36.0,
+"dl_gain": 3.2,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 129,
+"new_id": "S128",
+"left": "click<link>",
+"right": "S124",
+"primitive_keys": [
+"click<link>",
+"type<element>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 35.0,
+"dl_gain": 4.5,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 130,
+"new_id": "S129",
+"left": "S28",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"click<button>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 35.0,
+"dl_gain": 4.5,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 131,
+"new_id": "S130",
+"left": "S16",
+"right": "S44",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 35.0,
+"dl_gain": 1.9,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 132,
+"new_id": "S131",
+"left": "click<link>",
+"right": "click<labeltext>",
+"primitive_keys": [
+"click<link>",
+"click<labeltext>"
+],
+"freq": 17,
+"succ_rate": 1.0,
+"score": 34.0,
+"dl_gain": 15.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 133,
+"new_id": "S132",
+"left": "S1",
+"right": "click<button>",
+"primitive_keys": [
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 11,
+"succ_rate": 1.0,
+"score": 33.0,
+"dl_gain": 9.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 134,
+"new_id": "S133",
+"left": "S0",
+"right": "key<text_input>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"key<text_input>"
+],
+"freq": 11,
+"succ_rate": 1.0,
+"score": 33.0,
+"dl_gain": 9.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 135,
+"new_id": "S134",
+"left": "S6",
+"right": "S27",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"navigate<element>",
+"navigate<element>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 136,
+"new_id": "S135",
+"left": "S0",
+"right": "S21",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"key<text_input>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 137,
+"new_id": "S136",
+"left": "S1",
+"right": "S1",
+"primitive_keys": [
+"type<text_input>",
+"click<button>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 138,
+"new_id": "S137",
+"left": "S36",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<link>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 139,
+"new_id": "S138",
+"left": "S12",
+"right": "click<cell>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"click<cell>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 140,
+"new_id": "S139",
+"left": "S0",
+"right": "S48",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<checkbox>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 5.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 141,
+"new_id": "S140",
+"left": "S9",
+"right": "S9",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 32.0,
+"dl_gain": 0.6,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 142,
+"new_id": "S141",
+"left": "click<link>",
+"right": "S21",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"key<text_input>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 8.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 143,
+"new_id": "S142",
+"left": "click<select>",
+"right": "S23",
+"primitive_keys": [
+"click<select>",
+"type<select>",
+"click<button>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 8.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 144,
+"new_id": "S143",
+"left": "S7",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 4,
+"n_families": 2
+},
+{
+"step": 145,
+"new_id": "S144",
+"left": "S4",
+"right": "S45",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 146,
+"new_id": "S145",
+"left": "S19",
+"right": "click<button>",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<button>",
+"click<button>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 147,
+"new_id": "S146",
+"left": "click<strong>",
+"right": "S31",
+"primitive_keys": [
+"click<strong>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 148,
+"new_id": "S147",
+"left": "S12",
+"right": "S13",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"select<select>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 149,
+"new_id": "S148",
+"left": "S0",
+"right": "S25",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 150,
+"new_id": "S149",
+"left": "S36",
+"right": "S8",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<link>",
+"click<button>",
+"click<link>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 3.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 151,
+"new_id": "S150",
+"left": "S16",
+"right": "S32",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 2.2,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 152,
+"new_id": "S151",
+"left": "S4",
+"right": "S3",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 2.2,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 153,
+"new_id": "S152",
+"left": "S116",
+"right": "S64",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<element>",
+"type<text_input>",
+"click<button>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 2.2,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 154,
+"new_id": "S153",
+"left": "S0",
+"right": "S84",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"navigate<element>",
+"click<link>",
+"navigate<element>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 30.0,
+"dl_gain": 2.2,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 155,
+"new_id": "S154",
+"left": "click<link>",
+"right": "click<text_input>",
+"primitive_keys": [
+"click<link>",
+"click<text_input>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 12.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 156,
+"new_id": "S155",
+"left": "clear<text_input>",
+"right": "type<text_input>",
+"primitive_keys": [
+"clear<text_input>",
+"type<text_input>"
+],
+"freq": 14,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 12.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 157,
+"new_id": "S156",
+"left": "S3",
+"right": "click<button>",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 4.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 158,
+"new_id": "S157",
+"left": "S0",
+"right": "S2",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 4.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 159,
+"new_id": "S158",
+"left": "S8",
+"right": "S13",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"select<select>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 4.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 160,
+"new_id": "S159",
+"left": "navigate<element>",
+"right": "S33",
+"primitive_keys": [
+"navigate<element>",
+"type<select>",
+"click<button>",
+"click<link>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 4.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 161,
+"new_id": "S160",
+"left": "S8",
+"right": "S48",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"click<checkbox>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 4.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 162,
+"new_id": "S161",
+"left": "S0",
+"right": "S59",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 0.9,
+"level": 4,
+"n_families": 3
+},
+{
+"step": 163,
+"new_id": "S162",
+"left": "S67",
+"right": "S25",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 28.0,
+"dl_gain": 0.9,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 164,
+"new_id": "S163",
+"left": "S0",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<listitem>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 27.0,
+"dl_gain": 7.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 165,
+"new_id": "S164",
+"left": "S35",
+"right": "click<labeltext>",
+"primitive_keys": [
+"click<labeltext>",
+"click<labeltext>",
+"click<labeltext>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 27.0,
+"dl_gain": 7.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 166,
+"new_id": "S165",
+"left": "S0",
+"right": "click<heading>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<heading>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 27.0,
+"dl_gain": 7.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 167,
+"new_id": "S166",
+"left": "S5",
+"right": "click<link>",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<link>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 27.0,
+"dl_gain": 7.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 168,
+"new_id": "S167",
+"left": "click<strong>",
+"right": "S1",
+"primitive_keys": [
+"click<strong>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 27.0,
+"dl_gain": 7.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 169,
+"new_id": "S168",
+"left": "click<listitem>",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<listitem>",
+"scroll<element>"
+],
+"freq": 13,
+"succ_rate": 1.0,
+"score": 26.0,
+"dl_gain": 11.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 170,
+"new_id": "S169",
+"left": "click<list>",
+"right": "click<list>",
+"primitive_keys": [
+"click<list>",
+"click<list>"
+],
+"freq": 13,
+"succ_rate": 1.0,
+"score": 26.0,
+"dl_gain": 11.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 171,
+"new_id": "S170",
+"left": "S88",
+"right": "S45",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 172,
+"new_id": "S171",
+"left": "S16",
+"right": "click<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>",
+"click<element>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 173,
+"new_id": "S172",
+"left": "S26",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 174,
+"new_id": "S173",
+"left": "S12",
+"right": "S1",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<button>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 175,
+"new_id": "S174",
+"left": "S26",
+"right": "click<link>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"type<text_input>",
+"click<button>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 176,
+"new_id": "S175",
+"left": "S139",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<checkbox>",
+"click<button>",
+"click<listitem>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 177,
+"new_id": "S176",
+"left": "navigate<element>",
+"right": "S58",
+"primitive_keys": [
+"navigate<element>",
+"type<select>",
+"click<button>",
+"click<link>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 25.0,
+"dl_gain": 2.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 178,
+"new_id": "S177",
+"left": "click<image>",
+"right": "click<link>",
+"primitive_keys": [
+"click<image>",
+"click<link>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 10.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 179,
+"new_id": "S178",
+"left": "click<cell>",
+"right": "click<cell>",
+"primitive_keys": [
+"click<cell>",
+"click<cell>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 10.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 180,
+"new_id": "S179",
+"left": "click<option>",
+"right": "select<select>",
+"primitive_keys": [
+"click<option>",
+"select<select>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 10.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 181,
+"new_id": "S180",
+"left": "click<link>",
+"right": "click<strong>",
+"primitive_keys": [
+"click<link>",
+"click<strong>"
+],
+"freq": 12,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 10.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 182,
+"new_id": "S181",
+"left": "S27",
+"right": "navigate<element>",
+"primitive_keys": [
+"navigate<element>",
+"navigate<element>",
+"navigate<element>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 6.1,
+"level": 2,
+"n_families": 5
+},
+{
+"step": 183,
+"new_id": "S182",
+"left": "click<checkbox>",
+"right": "S5",
+"primitive_keys": [
+"click<checkbox>",
+"click<button>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 6.1,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 184,
+"new_id": "S183",
+"left": "click<checkbox>",
+"right": "S48",
+"primitive_keys": [
+"click<checkbox>",
+"click<checkbox>",
+"click<button>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 6.1,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 185,
+"new_id": "S184",
+"left": "navigate<element>",
+"right": "S8",
+"primitive_keys": [
+"navigate<element>",
+"click<button>",
+"click<link>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 6.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 186,
+"new_id": "S185",
+"left": "click<link>",
+"right": "S72",
+"primitive_keys": [
+"click<link>",
+"click<select>",
+"click<option>",
+"select<select>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 187,
+"new_id": "S186",
+"left": "navigate<element>",
+"right": "S44",
+"primitive_keys": [
+"navigate<element>",
+"click<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 188,
+"new_id": "S187",
+"left": "S133",
+"right": "key<text_input>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"key<text_input>",
+"key<text_input>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 189,
+"new_id": "S188",
+"left": "S41",
+"right": "click<button>",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 190,
+"new_id": "S189",
+"left": "click<select>",
+"right": "S33",
+"primitive_keys": [
+"click<select>",
+"type<select>",
+"click<button>",
+"click<link>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 191,
+"new_id": "S190",
+"left": "click<link>",
+"right": "S25",
+"primitive_keys": [
+"click<link>",
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 3.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 192,
+"new_id": "S191",
+"left": "S7",
+"right": "S0",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"click<button>",
+"click<link>",
+"click<link>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 24.0,
+"dl_gain": 1.2,
+"level": 4,
+"n_families": 1
+},
+{
+"step": 193,
+"new_id": "S192",
+"left": "focus<text_input>",
+"right": "focus<text_input>",
+"primitive_keys": [
+"focus<text_input>",
+"focus<text_input>"
+],
+"freq": 11,
+"succ_rate": 1.0,
+"score": 22.0,
+"dl_gain": 9.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 194,
+"new_id": "S193",
+"left": "navigate<element>",
+"right": "S32",
+"primitive_keys": [
+"navigate<element>",
+"click<element>",
+"click<link>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 195,
+"new_id": "S194",
+"left": "S11",
+"right": "type<text_input>",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 196,
+"new_id": "S195",
+"left": "S6",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"scroll<element>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 4
+},
+{
+"step": 197,
+"new_id": "S196",
+"left": "click<text_input>",
+"right": "S120",
+"primitive_keys": [
+"click<text_input>",
+"type<text_input>",
+"click<option>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 198,
+"new_id": "S197",
+"left": "type<text_input>",
+"right": "S57",
+"primitive_keys": [
+"type<text_input>",
+"click<option>",
+"click<link>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 199,
+"new_id": "S198",
+"left": "scroll<element>",
+"right": "S0",
+"primitive_keys": [
+"scroll<element>",
+"click<link>",
+"click<link>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 200,
+"new_id": "S199",
+"left": "S63",
+"right": "click<link>",
+"primitive_keys": [
+"type<text_input>",
+"key<search>",
+"click<link>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 201,
+"new_id": "S200",
+"left": "S17",
+"right": "navigate<element>",
+"primitive_keys": [
+"navigate<element>",
+"click<link>",
+"navigate<element>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 202,
+"new_id": "S201",
+"left": "type<element>",
+"right": "S1",
+"primitive_keys": [
+"type<element>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 203,
+"new_id": "S202",
+"left": "S0",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"scroll<element>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 204,
+"new_id": "S203",
+"left": "click<strong>",
+"right": "S5",
+"primitive_keys": [
+"click<strong>",
+"click<button>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 205,
+"new_id": "S204",
+"left": "focus<select>",
+"right": "S23",
+"primitive_keys": [
+"focus<select>",
+"type<select>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 206,
+"new_id": "S205",
+"left": "S37",
+"right": "click<button>",
+"primitive_keys": [
+"click<select>",
+"click<option>",
+"click<button>"
+],
+"freq": 7,
+"succ_rate": 1.0,
+"score": 21.0,
+"dl_gain": 5.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 207,
+"new_id": "S206",
+"left": "click<link>",
+"right": "select<select>",
+"primitive_keys": [
+"click<link>",
+"select<select>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 8.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 208,
+"new_id": "S207",
+"left": "click<link>",
+"right": "click<option>",
+"primitive_keys": [
+"click<link>",
+"click<option>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 8.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 209,
+"new_id": "S208",
+"left": "click<tab>",
+"right": "click<tab>",
+"primitive_keys": [
+"click<tab>",
+"click<tab>"
+],
+"freq": 10,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 8.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 210,
+"new_id": "S209",
+"left": "S20",
+"right": "S0",
+"primitive_keys": [
+"click<link>",
+"click<button>",
+"click<link>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 211,
+"new_id": "S210",
+"left": "S117",
+"right": "S117",
+"primitive_keys": [
+"click<heading>",
+"click<heading>",
+"click<heading>",
+"click<heading>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 212,
+"new_id": "S211",
+"left": "click<element>",
+"right": "S4",
+"primitive_keys": [
+"click<element>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 213,
+"new_id": "S212",
+"left": "S4",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"scroll<element>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 214,
+"new_id": "S213",
+"left": "S5",
+"right": "S8",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<button>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 215,
+"new_id": "S214",
+"left": "S94",
+"right": "S48",
+"primitive_keys": [
+"click<checkbox>",
+"click<checkbox>",
+"click<checkbox>",
+"click<button>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 216,
+"new_id": "S215",
+"left": "S71",
+"right": "S71",
+"primitive_keys": [
+"click<option>",
+"click<option>",
+"click<option>",
+"click<option>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 217,
+"new_id": "S216",
+"left": "click<button>",
+"right": "S4",
+"primitive_keys": [
+"click<button>",
+"click<link>",
+"click<link>",
+"click<link>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 2.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 218,
+"new_id": "S217",
+"left": "S49",
+"right": "select<select>",
+"primitive_keys": [
+"type<text_input>",
+"type<text_input>",
+"click<select>",
+"click<option>",
+"select<select>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 1.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 219,
+"new_id": "S218",
+"left": "S4",
+"right": "S11",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"click<link>",
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 1.5,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 220,
+"new_id": "S219",
+"left": "S21",
+"right": "S12",
+"primitive_keys": [
+"type<text_input>",
+"key<text_input>",
+"click<link>",
+"click<link>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 1.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 221,
+"new_id": "S220",
+"left": "S0",
+"right": "S18",
+"primitive_keys": [
+"click<link>",
+"click<link>",
+"scroll<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 1.5,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 222,
+"new_id": "S221",
+"left": "click<link>",
+"right": "focus<link>",
+"primitive_keys": [
+"click<link>",
+"focus<link>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 223,
+"new_id": "S222",
+"left": "click<link>",
+"right": "type<element>",
+"primitive_keys": [
+"click<link>",
+"type<element>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 224,
+"new_id": "S223",
+"left": "click<button>",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<button>",
+"navigate<element>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 225,
+"new_id": "S224",
+"left": "click<button>",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<button>",
+"click<listitem>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 226,
+"new_id": "S225",
+"left": "click<strong>",
+"right": "click<button>",
+"primitive_keys": [
+"click<strong>",
+"click<button>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 227,
+"new_id": "S226",
+"left": "click<select>",
+"right": "click<select>",
+"primitive_keys": [
+"click<select>",
+"click<select>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 2
+},
+{
+"step": 228,
+"new_id": "S227",
+"left": "hover<option>",
+"right": "click<option>",
+"primitive_keys": [
+"hover<option>",
+"click<option>"
+],
+"freq": 9,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 7.4,
+"level": 1,
+"n_families": 1
+},
+{
+"step": 229,
+"new_id": "S228",
+"left": "click<link>",
+"right": "S13",
+"primitive_keys": [
+"click<link>",
+"select<select>",
+"click<button>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 4.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 230,
+"new_id": "S229",
+"left": "S17",
+"right": "scroll<element>",
+"primitive_keys": [
+"navigate<element>",
+"click<link>",
+"scroll<element>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 4.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 231,
+"new_id": "S230",
+"left": "click<link>",
+"right": "S45",
+"primitive_keys": [
+"click<link>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 4.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 232,
+"new_id": "S231",
+"left": "S101",
+"right": "S230",
+"primitive_keys": [
+"click<link>",
+"click<checkbox>",
+"click<link>",
+"focus<text_input>",
+"key<text_input>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 20.0,
+"dl_gain": 1.5,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 233,
+"new_id": "S232",
+"left": "click<element>",
+"right": "S2",
+"primitive_keys": [
+"click<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 4.1,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 234,
+"new_id": "S233",
+"left": "click<text_input>",
+"right": "S21",
+"primitive_keys": [
+"click<text_input>",
+"type<text_input>",
+"key<text_input>"
+],
+"freq": 6,
+"succ_rate": 1.0,
+"score": 18.0,
+"dl_gain": 4.1,
+"level": 2,
+"n_families": 1
+},
+{
+"step": 235,
+"new_id": "S234",
+"left": "type<text_input>",
+"right": "click<text_input>",
+"primitive_keys": [
+"type<text_input>",
+"click<text_input>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 6.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 236,
+"new_id": "S235",
+"left": "click<select>",
+"right": "select<select>",
+"primitive_keys": [
+"click<select>",
+"select<select>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 6.4,
+"level": 1,
+"n_families": 4
+},
+{
+"step": 237,
+"new_id": "S236",
+"left": "navigate<element>",
+"right": "click<element>",
+"primitive_keys": [
+"navigate<element>",
+"click<element>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 6.4,
+"level": 1,
+"n_families": 5
+},
+{
+"step": 238,
+"new_id": "S237",
+"left": "click<heading>",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<heading>",
+"scroll<element>"
+],
+"freq": 8,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 6.4,
+"level": 1,
+"n_families": 3
+},
+{
+"step": 239,
+"new_id": "S238",
+"left": "S13",
+"right": "S13",
+"primitive_keys": [
+"select<select>",
+"click<button>",
+"select<select>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 240,
+"new_id": "S239",
+"left": "type<text_input>",
+"right": "S76",
+"primitive_keys": [
+"type<text_input>",
+"focus<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 241,
+"new_id": "S240",
+"left": "click<button>",
+"right": "S3",
+"primitive_keys": [
+"click<button>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 242,
+"new_id": "S241",
+"left": "S6",
+"right": "S0",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<link>",
+"click<link>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 243,
+"new_id": "S242",
+"left": "S27",
+"right": "S27",
+"primitive_keys": [
+"navigate<element>",
+"navigate<element>",
+"navigate<element>",
+"navigate<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 244,
+"new_id": "S243",
+"left": "type<image>",
+"right": "S3",
+"primitive_keys": [
+"type<image>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 245,
+"new_id": "S244",
+"left": "click<text_input>",
+"right": "S25",
+"primitive_keys": [
+"click<text_input>",
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 3
+},
+{
+"step": 246,
+"new_id": "S245",
+"left": "S44",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"click<link>",
+"navigate<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 247,
+"new_id": "S246",
+"left": "S75",
+"right": "click<button>",
+"primitive_keys": [
+"click<button>",
+"type<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 248,
+"new_id": "S247",
+"left": "S51",
+"right": "scroll<element>",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"navigate<element>",
+"scroll<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 4
+},
+{
+"step": 249,
+"new_id": "S248",
+"left": "S6",
+"right": "S2",
+"primitive_keys": [
+"click<element>",
+"click<element>",
+"scroll<element>",
+"scroll<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 3
+},
+{
+"step": 250,
+"new_id": "S249",
+"left": "S61",
+"right": "S0",
+"primitive_keys": [
+"click<link>",
+"navigate<element>",
+"click<link>",
+"click<link>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 251,
+"new_id": "S250",
+"left": "S21",
+"right": "S5",
+"primitive_keys": [
+"type<text_input>",
+"key<text_input>",
+"click<button>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 2,
+"n_families": 2
+},
+{
+"step": 252,
+"new_id": "S251",
+"left": "clear<text_input>",
+"right": "S3",
+"primitive_keys": [
+"clear<text_input>",
+"type<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 253,
+"new_id": "S252",
+"left": "S43",
+"right": "navigate<element>",
+"primitive_keys": [
+"click<button>",
+"click<button>",
+"click<button>",
+"navigate<element>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 254,
+"new_id": "S253",
+"left": "focus<text_input>",
+"right": "S25",
+"primitive_keys": [
+"focus<text_input>",
+"clear<text_input>",
+"type<text_input>",
+"click<button>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 2
+},
+{
+"step": 255,
+"new_id": "S254",
+"left": "S121",
+"right": "type<text_input>",
+"primitive_keys": [
+"click<link>",
+"type<text_input>",
+"type<text_input>",
+"type<text_input>"
+],
+"freq": 4,
+"succ_rate": 1.0,
+"score": 16.0,
+"dl_gain": 1.8,
+"level": 3,
+"n_families": 1
+},
+{
+"step": 256,
+"new_id": "S255",
+"left": "S29",
+"right": "click<listitem>",
+"primitive_keys": [
+"click<listitem>",
+"click<listitem>",
+"click<listitem>"
+],
+"freq": 5,
+"succ_rate": 1.0,
+"score": 15.0,
+"dl_gain": 3.1,
+"level": 2,
+"n_families": 2
+}
+]

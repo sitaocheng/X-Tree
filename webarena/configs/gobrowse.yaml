@@ -1,0 +1,23 @@
+# X-Tree over the successful Go-Browse WebArena trajectories (apurvaga/go-browse-wa).
+
+canonicalize:
+  label_max_tokens: 3
+
+miner:
+  max_skills: 256
+  min_frequency: 4
+  mdl_lambda: 0.3
+  max_skill_len: 12
+  min_success_rate: 0.0
+
+parameterize:
+  const_min_fraction: 0.8
+  min_occurrences: 4
+
+data:
+  seed: 0                 # trajectory split and row shuffle
+  sft_trajectory_ratio: 0.5
+  sft_train_ratio: 0.98
+  rl_levels: [1, 2, 3]
+  max_consec_run: 2       # drop nodes that repeat one action more than this
+  mix_seed: 20260620      # interleaves the levels in the single RL pool
