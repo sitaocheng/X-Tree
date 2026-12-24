@@ -17,9 +17,8 @@ from typing import Any, Dict, List, Optional
 from .trajectory import Action, Trajectory
 
 # ---------------------------------------------------------------------------
-# Canonical role vocabulary. Deliberately small -- a big role set defeats the
-# purpose (merge counts stay near 1). A web DOM is simple enough that
-# ~10 roles cover everything.
+# Canonical roles for web elements, kept small so that merge counts accumulate.
+# Other tags (ScienceWorld and WebShop tags, rare DOM tags) pass through unchanged.
 # ---------------------------------------------------------------------------
 ROLE_BUTTON = "button"
 ROLE_LINK = "link"
@@ -32,8 +31,6 @@ ROLE_TAB = "tab"
 ROLE_DIALOG = "dialog"
 ROLE_TEXT = "text"
 ROLE_ELEMENT = "element"  # fallback
-
-_INPUT_TEXTY = {"text", "email", "password", "search", "tel", "url", "number", ""}
 
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
@@ -125,9 +122,7 @@ class Canonicalizer:
                 return ROLE_RADIO
             if input_type in ("submit", "button"):
                 return ROLE_BUTTON
-            if input_type in _INPUT_TEXTY:
-                return ROLE_TEXT_INPUT
-            return ROLE_TEXT_INPUT  # default for unknown input types
+            return ROLE_TEXT_INPUT  # text-like and unknown input types
         if "tab" in classes:
             return ROLE_TAB
         if "dialog" in classes or tag == "dialog":

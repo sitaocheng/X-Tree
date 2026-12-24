@@ -63,7 +63,6 @@ def test_group_lambda():
     assert np.allclose(lam[16:], 0.0)
 
 
-
 def test_lambda_scopes_of_the_paper_runs():
     rewards = np.array([10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
     # batch scope (1.5B): one weight from the batch win rate 1/8

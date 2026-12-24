@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Offline X-Tree GRPO from the SFT checkpoint (stock verl), 2 H200 GPUs.
 # MODEL_PATH is the SFT final_checkpoint; the merged HF model is written to $OUTPUT_DIR/hf.
+# verl requires a validation file; validation is off (trainer.test_freq=-1), so data.val_files reuses the train file.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

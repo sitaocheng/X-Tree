@@ -24,8 +24,9 @@ class SkillProvider:
     Bank layout: <dir>/skill_mapping.json {skill_files, task_to_skill, task_keywords},
     <dir>/general_skills.md, <dir>/<family>.md.
 
-    For identification families (the task does not name the object to focus on), the slotted
-    `focus on <obj>` steps are spliced out of the chains, since the teacher cannot fill the slot.
+    For identification families (the answer depends on what the agent observes), the slotted
+    `focus on <obj>` steps are spliced out of the chains, since the teacher cannot fill the slot
+    from the task line.
     """
 
     IDENT_PREFIXES = ("find_", "lifespan_", "measure_melting_point_", "test_conductivity",

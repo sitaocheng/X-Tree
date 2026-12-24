@@ -12,7 +12,7 @@ from __future__ import annotations
 import dataclasses
 import json
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 
 # ---------------------------------------------------------------------------
@@ -25,8 +25,8 @@ class Action:
     Attributes
     ----------
     action_type : str
-        Normalized verb: one of {"click", "type", "select", "key",
-        "navigate", "submit", "scroll", "hover", "clear", "noop"}.
+        Normalized verb, e.g. "click", "type", "select" (web) or "focus",
+        "take", "navigate" (ScienceWorld).
         The canonicalizer treats this as the action *verb*.
     target : dict
         Raw, env-provided description of the element acted on. For a web page this
@@ -34,7 +34,7 @@ class Action:
         "input_type", "placeholder", "aria_label", "near_label"}.
         Kept raw here; the canonicalizer is the only thing that interprets it.
     args : dict
-        Concrete arguments, e.g. {"text": "hello@world.com"} for a `type`
+        Concrete arguments, e.g. {"text": "user@example.com"} for a `type`
         action, {"option": "Blue"} for a `select`, {"key": "Enter"} for `key`.
         The parameterizer diffs these across occurrences to find slots.
     raw : dict
@@ -68,7 +68,8 @@ class Step:
 
     ``obs_summary`` is a compact, normalized view of the observation -- NOT the
     raw DOM. It must be JSON-serializable. Typical keys:
-        {"utterance", "task_family", "state_key", "dom_roles", "step_index"}
+        {"observation", "score"} (ScienceWorld, WebShop) or
+        {"utterance", "task_family", "state_key", "step_index"} (WebArena)
     ``thought`` holds the agent's chain-of-thought. It is stored for analysis
     but the miner ignores it.
     """
@@ -130,10 +131,6 @@ class Trajectory:
     # -- convenience -------------------------------------------------------
     def __len__(self) -> int:
         return len(self.steps)
-
-    @property
-    def action_types(self) -> List[str]:
-        return [s.action.action_type for s in self.steps]
 
     def to_dict(self) -> Dict[str, Any]:
         return {

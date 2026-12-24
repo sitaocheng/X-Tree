@@ -7,7 +7,7 @@ index d03a4d4..aec2741 100644
              if batch_item['active_masks']:
                  info = total_infos[batch_idx][i]
 -                won_value = float(info['won'])
-+                won_value = float(info['score'] >= 100)  # genuine success
++                won_value = float(info['score'] >= 100)  # success = full task score (100)
                  success['success_rate'].append(won_value)
                  return
  
@@ -23,7 +23,7 @@ index 589aaa9..4ba94a3 100644
 -    reward = 10.0 * float(info['won'])
 -    return reward
 +def compute_reward(info, done):
-+    # genuine success: 10 on a full score, -1 on an irreversible violation (score < 0)
++    # outcome reward at episode end: 10 at score 100, -1 at score < 0 (irreversible violation), else 0
 +    if not done:
 +        return 0.0
 +    return 10.0 * float(info['score'] >= 100) - float(info['score'] < 0)
@@ -57,7 +57,7 @@ index 9b5f7ac..ce666c9 100644
                                                                              pad_token_id=self.tokenizer.pad_token_id,
                                                                              left_pad=True,
 -                                                                            truncation='error')
-+                                                                            truncation='left')  # keep the latest turns
++                                                                            truncation='left')  # drop the head of an overlong prompt instead of raising
          
          
      
@@ -78,7 +78,7 @@ index 9b5f7ac..ce666c9 100644
 -        if self.config.algorithm.rlvmr.enable:
 +        if self.config.algorithm.rlvmr.enable and self.config.algorithm.rlvmr.reward_type == "xtree":
 +            scope = self.config.algorithm.rlvmr.xtree.lambda_scope  # batch (1.5B runs) | episode (3B / 7B runs)
-+            assert scope in ("batch", "episode"), scope
++            assert scope in ("batch", "episode"), f"set algorithm.rlvmr.xtree.lambda_scope to batch or episode, got {scope!r}"
 +            if scope == "batch":  # one weight from the win rate of the whole batch
 +                groups = np.zeros(len(total_traj_uid), dtype=np.int64)
 +            else:  # each rollout's weight from its own outcome (traj_uid is one id per episode)
@@ -115,7 +115,7 @@ index 4a694c3..fd045c8 100644
 +      gamma: 0.5  # b_v = 1 + gamma * d_v
 +      lambda0: 0.75
 +      w_ref: 0.4
-+      lambda_scope: episode  # batch | episode: win rate w of the whole batch or of the rollout itself
++      lambda_scope: ""  # batch | episode: win rate w of the whole batch or of the rollout itself (run_rlvr.sh sets it)
 +  opsd:
 +    enable: False
 +    skills_dir: ""  # rendered skill bank

@@ -11,28 +11,16 @@ import argparse
 import collections
 import json
 import os
-import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(1, os.path.dirname(os.path.dirname(HERE)))  # repository root
 from build_sft import action_cmd, select_trajectories  # noqa: E402
 from xtree.config import load_config  # noqa: E402
+from xtree.envs.scienceworld_env import normalize_command  # noqa: E402
+from xtree.pipeline import mine_tree  # noqa: E402
 from xtree.trajectory import load_trajectories  # noqa: E402
-from xtree.training import mine_tree  # noqa: E402
-
-_SPACE_RE = re.compile(r"\s+")
-
-
-def normalize_sw_command(cmd):
-    """Canonical command: lowercase, single spaces, no wrapping quotes, ``look`` -> ``look around``,
-    ``goto X`` -> ``go to X``. ``wait1`` and ``wait`` stay distinct (1 and 10 ticks)."""
-    s = str(cmd).strip().strip("`\"'").strip()
-    s = _SPACE_RE.sub(" ", s.lower()).strip()
-    if s == "look":
-        return "look around"
-    if s.startswith("goto "):
-        return "go to " + s[len("goto "):]
-    return s
 
 
 def compact_tree(source_trajs, mr):
@@ -40,7 +28,7 @@ def compact_tree(source_trajs, mr):
 
     def walk(sid, traj, off):
         s = mr.symbols[sid]
-        cmds = tuple(normalize_sw_command(action_cmd(traj.steps[k])) for k in range(off, off + s.length))
+        cmds = tuple(normalize_command(action_cmd(traj.steps[k])) for k in range(off, off + s.length))
         if all(cmds):
             actions[sid].add(cmds)
             support[sid] += 1

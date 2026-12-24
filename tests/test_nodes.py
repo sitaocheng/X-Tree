@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from tests.synthetic import make_synthetic_corpus
 
-from xtree.training.curriculum import mine_tree
-from xtree.training.reward import action_matches, extract_actions
+from xtree.envs.webarena_env import action_matches, extract_actions
+from xtree.pipeline import mine_tree
 
 
 def _cfg():

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Evaluate a served policy on an RLVMR ScienceWorld fold (G0/G1/G2 test pairs).
 
-Replicates RLVMR's evaluation loop: the multiple-choice prompt with the available actions,
-a two-step observation history plus the last three outputs, one executed action per turn,
-a 30-action budget, and greedy decoding. A completion without an <action> tag still steps
-its last 20 characters, as RLVMR's projection does. SR counts episodes that reach score 100.
+Uses RLVMR's ScienceWorld prompt and step loop: the multiple-choice prompt with the available actions,
+a two-step observation history plus the last three outputs, one executed action per turn, and a
+30-action budget. Decoding is greedy (temperature 0). The task line is ScienceWorld's task description
+(taskDesc) of the episode. A completion without an <action> tag still steps its last 20 characters,
+as RLVMR's projection does. SR counts episodes that reach score 100.
 
     python sciworld/eval/eval_sciworld.py --base-url http://127.0.0.1:8000/v1 --model policy \
         --fold 0 --out results/g0.json

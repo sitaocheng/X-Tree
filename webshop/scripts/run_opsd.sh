@@ -3,14 +3,15 @@
 # Loss: GRPO(outcome reward) + 0.01 * token-mean g_t * (log pi_teacher - log pi_student), g_t = sigmoid(5 * delta_t),
 # delta_t = log pi_teacher - log pi_student; the teacher is the current policy (no gradient) reading the bank.
 # Usage: SCALE=1.5b|3b|7b [SEED=0] bash webshop/scripts/run_opsd.sh
+# MICRO (update micro-batch) sets the token weighting of the loss; the values are those of the paper runs.
 # Env: AGENTOPSD_ROOT, DATA_DIR, OUTPUT_DIR, MODEL_PATH (default: the SFT model of run_sft.sh), NUM_GPUS (optional).
 set -euo pipefail
 : "${AGENTOPSD_ROOT:?}" "${DATA_DIR:?}" "${OUTPUT_DIR:?}"
 XTREE_ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-SCALE=${SCALE:-3b}; SEED=${SEED:-0}
+SCALE=${SCALE:-1.5b}; SEED=${SEED:-0}
 case $SCALE in
   1.5b) GPUS=2; TP=1; MEM=0.4;  MICRO=8; LOGP=16 ;;
-  3b)   GPUS=2; TP=2; MEM=0.6;  MICRO=8; LOGP=16 ;;
+  3b)   GPUS=2; TP=2; MEM=0.6;  MICRO=4; LOGP=8 ;;
   7b)   GPUS=4; TP=1; MEM=0.35; MICRO=4; LOGP=8 ;;
   *) echo "SCALE must be 1.5b, 3b or 7b" >&2; exit 1 ;;
 esac

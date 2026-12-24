@@ -1,4 +1,4 @@
-"""WebShop action codec — parse/render between WebShop action strings and Action.
+"""WebShop action codec: parse WebShop action strings into Action.
 
 WebShop (princeton-nlp/WebShop) text-mode actions are exactly two verbs:
 
@@ -7,7 +7,7 @@ WebShop (princeton-nlp/WebShop) text-mode actions are exactly two verbs:
                                   Next >, < Prev, Description, Features,
                                   Reviews, Attributes}
 
-Parse table (canonical key = f"{action_type}<{target['tag']}>", verb_role):
+Parse table (canonical key = f"{action_type}<{target['tag']}>"):
 
     search[gold shirt]     -> search<query>        args.text   = "gold shirt"
     click[b09k3nqxls]      -> click<item>          args.text   = "b09k3nqxls"
@@ -51,7 +51,6 @@ _BUTTON_TO_TAG = {
     "reviews": "reviews",
     "attributes": "attrs",
 }
-_TAG_TO_BUTTON = {v: k for k, v in _BUTTON_TO_TAG.items()}
 
 _CMD_RE = re.compile(r"^\s*(search|click)\s*\[(.*)\]\s*$", re.IGNORECASE | re.DOTALL)
 _ASIN_RE = re.compile(r"^[a-z0-9]{10}$", re.IGNORECASE)
@@ -61,7 +60,7 @@ def parse_command(cmd: str) -> Action:
     """One WebShop action string -> normalized Action.
 
     Unrecognized commands never raise: they return a fallback Action with
-    args["fallback"]=True so ingest gates can count them.
+    args["fallback"]=True so callers can detect them.
     """
     raw = {"action_str": cmd}
     m = _CMD_RE.match(cmd or "")
@@ -84,29 +83,6 @@ def parse_command(cmd: str) -> Action:
                       args={"text": low}, raw=raw)
     return Action(action_type="click", target={"tag": "option"},
                   args={"option": arg}, raw=raw)
-
-
-def render_command(action: Action, use_raw: bool = True) -> str:
-    """Exact inverse of parse_command.
-
-    use_raw=True returns the stored original string when present (replay
-    fidelity); use_raw=False reconstructs the canonical lowercase form.
-    """
-    if use_raw and action.raw and action.raw.get("action_str"):
-        return action.raw["action_str"]
-
-    if action.action_type == "search":
-        return f"search[{action.args.get('text', '')}]"
-    if action.action_type == "click":
-        tag = str(action.target.get("tag", ""))
-        if tag in _TAG_TO_BUTTON:
-            return f"click[{_TAG_TO_BUTTON[tag]}]"
-        if tag == "item":
-            return f"click[{action.args.get('text', '')}]"
-        # option (typed or untyped) and anything tag-less
-        return f"click[{action.args.get('option', action.args.get('text', ''))}]"
-    # fallback actions round-trip through the original command
-    return str(action.args.get("command", ""))
 
 
 def refine_option_type(action: Action, goal_options: Optional[Dict[str, str]]) -> bool:

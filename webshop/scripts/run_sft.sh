@@ -1,9 +1,9 @@
 #!/bin/bash
 # SFT warm start on cover500 (verl fsdp_sft_trainer; lr 1e-5 cosine, global batch 256, 8,192 tokens).
 # Usage: SCALE=1.5b|3b|7b bash webshop/scripts/run_sft.sh
-# Env: VERL_ROOT, MODEL_PATH (base Qwen2.5-*-Instruct), DATA_DIR, OUTPUT_DIR, NUM_GPUS (optional).
+# Env: VERL_ROOT, BASE_MODEL (Qwen2.5-*-Instruct dir), DATA_DIR, OUTPUT_DIR, NUM_GPUS (optional).
 set -euo pipefail
-: "${VERL_ROOT:?}" "${MODEL_PATH:?}" "${DATA_DIR:?}" "${OUTPUT_DIR:?}"
+: "${VERL_ROOT:?}" "${BASE_MODEL:?}" "${DATA_DIR:?}" "${OUTPUT_DIR:?}"
 SCALE=${SCALE:-1.5b}
 case $SCALE in
   1.5b) MICRO=2; GPUS=1 ;;
@@ -25,7 +25,7 @@ torchrun --standalone --nnodes=1 --nproc_per_node=$GPUS -m verl.trainer.fsdp_sft
     data.truncation=error \
     data.train_batch_size=256 \
     data.micro_batch_size_per_gpu=$MICRO \
-    model.partial_pretrain=$MODEL_PATH \
+    model.partial_pretrain=$BASE_MODEL \
     model.enable_gradient_checkpointing=True \
     use_remove_padding=True \
     trainer.default_local_dir=$CKPT \

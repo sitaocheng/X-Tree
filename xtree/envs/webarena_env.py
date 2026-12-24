@@ -2,15 +2,19 @@
 
 The dataset is flat: one row per (trajectory, step). A trajectory starts at
 ``step_number == 0`` and ends at the row whose ``next_step_idx == -1``. This module
-parses those rows into the Trajectory schema used for mining, maps BrowserGym
-calls to canonical verbs, and replays recorded prompts for offline step scoring.
+parses those rows into the Trajectory schema used for mining and maps BrowserGym
+calls to canonical verbs. It also renders gold actions for the node rows
+(``render_action``) and matches predicted actions against them (``action_matches``).
 """
 
 from __future__ import annotations
 
 import ast
+import json
 import re
 from typing import Any, Dict, List, Optional
+
+from ..trajectory import Action
 
 
 # WebArena site ports (standard WebArena docker layout). Used to derive a
@@ -124,7 +128,6 @@ def parse_action_string(s: str) -> Dict[str, Any]:
     if not s:
         return out
     s = s.strip()
-    # Strip a leading ```...``` fence or stray prose if present.
     m = _CALL_RE.match(s)
     if not m:
         # Sometimes the action is bare (no parens) — treat as the verb token.
@@ -207,5 +210,231 @@ def ax_role_to_target(role: str, name: str, bid: str) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Skill-block injection into a WebArena prompt
+# Gold actions of the node rows (SFT and RL data)
 # ---------------------------------------------------------------------------
+
+SYSTEM_PROMPT = (
+    "You are a text-only web agent. Given the task, current observation, and "
+    "previous actions, output the next executable web action sequence. Your "
+    "answer must be one JSON object: {\"steps\": [{\"thought\": \"...\", "
+    "\"action\": \"...\"}, ...]}. Use only the action strings in the web "
+    "agent action space."
+)
+
+
+def render_action(action: Action) -> str:
+    """Render a normalized action as a BrowserGym-like high-level action."""
+
+    raw = action.raw or {}
+    raw_action = raw.get("action_str") or raw.get("parsed_action")
+    if isinstance(raw_action, str) and raw_action.strip():
+        return normalize_action(raw_action)
+
+    verb = (action.action_type or "").lower()
+    target = action.target or {}
+    args = action.args or {}
+    ref = (
+        target.get("bid")
+        or target.get("id")
+        or target.get("ref")
+        or target.get("backend_node_id")
+        or target.get("node_id")
+    )
+
+    if verb in {"click", "hover"}:
+        return f"{verb}({_quote(ref)})" if ref is not None else f"{verb}()"
+    if verb in {"type", "fill"}:
+        text = args.get("text", "")
+        return f"fill({_quote(ref)}, {_quote(text)})" if ref is not None else f"fill({_quote(text)})"
+    if verb == "select":
+        option = args.get("option", args.get("value", args.get("text", "")))
+        return f"select_option({_quote(ref)}, {_quote(option)})" if ref is not None else f"select_option({_quote(option)})"
+    if verb in {"key", "press", "hotkey"}:
+        return f"keyboard_press({_quote(args.get('key', args.get('hotkey', 'Enter')))})"
+    if verb in {"scroll"}:
+        delta = args.get("delta", args.get("direction", "down"))
+        return f"scroll({_quote(delta)})"
+    if verb in {"navigate", "goto"}:
+        return f"goto({_quote(args.get('url', target.get('url', '')))})"
+    if verb in {"submit", "stop", "noop"}:
+        return f"{verb}()"
+    if verb in {"send_msg", "send_msg_to_user"}:
+        return f"send_msg_to_user({_quote(args.get('message', args.get('text', '')))} )".replace(" )", ")")
+    return f"{verb}({_quote(ref)})" if ref is not None else f"{verb}()"
+
+
+def _quote(value: Any) -> str:
+    return repr("" if value is None else str(value))
+
+
+_SPACE_RE = re.compile(r"\s+")
+
+
+def normalize_action(action: str) -> str:
+    """Normalize superficial whitespace without changing quoted arguments."""
+
+    action = str(action).strip()
+    action = _SPACE_RE.sub(" ", action)
+    action = re.sub(r"\s*\(\s*", "(", action)
+    action = re.sub(r"\s*,\s*", ", ", action)
+    action = re.sub(r"\s*\)\s*$", ")", action)
+    return action
+
+
+# ---------------------------------------------------------------------------
+# Action parsing and matching for the node reward
+# Matching is canonical at the BrowserGym-call level: quote style, whitespace and
+# known function aliases do not count, but the operation and its arguments must match.
+# ---------------------------------------------------------------------------
+
+def extract_actions(text: str) -> List[str]:
+    """Extract action strings from model output.
+
+    Accepted formats:
+      * {"steps": [{"thought": "...", "action": "click('1')"}]}
+      * [{"thought": "...", "action": "click('1')"}]
+      * {"action": "click('1')"}
+      * plain text containing action-like function calls as a fallback
+    """
+
+    text = (text or "").strip()
+    payload = _parse_jsonish(text)
+    actions: List[str] = []
+    if isinstance(payload, dict):
+        if isinstance(payload.get("steps"), list):
+            actions = [
+                str(step.get("action", ""))
+                for step in payload["steps"]
+                if isinstance(step, dict) and step.get("action")
+            ]
+        elif payload.get("action"):
+            actions = [str(payload["action"])]
+        elif isinstance(payload.get("actions"), list):
+            actions = [str(x) for x in payload["actions"]]
+    elif isinstance(payload, list):
+        for item in payload:
+            if isinstance(item, dict) and item.get("action"):
+                actions.append(str(item["action"]))
+            elif isinstance(item, str):
+                actions.append(item)
+
+    if not actions:
+        actions = _fallback_action_calls(text)
+
+    return [canonical_action(a) for a in actions if str(a).strip()]
+
+
+def action_matches(predicted: str, expected: str) -> bool:
+    predicted = canonical_action(predicted)
+    expected = canonical_action(expected)
+    if predicted == expected:
+        return True
+    predicted_sig = _action_signature(predicted)
+    expected_sig = _action_signature(expected)
+    return predicted_sig is not None and expected_sig is not None and predicted_sig == expected_sig
+
+
+def _parse_jsonish(text: str) -> Any:
+    candidates = [text]
+    start = text.find("{")
+    end = text.rfind("}")
+    if start >= 0 and end > start:
+        candidates.append(text[start : end + 1])
+    start = text.find("[")
+    end = text.rfind("]")
+    if start >= 0 and end > start:
+        candidates.append(text[start : end + 1])
+
+    for candidate in candidates:
+        candidate = _strip_code_fence(candidate.strip())
+        try:
+            return json.loads(candidate)
+        except Exception:
+            try:
+                return ast.literal_eval(candidate)
+            except Exception:
+                continue
+    return None
+
+
+def _strip_code_fence(text: str) -> str:
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    return text
+
+
+_ACTION_CALL_RE = re.compile(
+    r"\b(?:click|fill|type|select_option|keyboard_press|press|hotkey|scroll|goto|"
+    r"send_msg_to_user|report_infeasible|stop|noop|submit|hover|focus|clear|"
+    r"go_back|go_forward|dblclick|drag_and_drop|upload_file|get_text|inspect|"
+    r"get_by_test_id|get_text_from_element)\s*\([^()\n]*\)"
+)
+
+
+def canonical_action(action: str) -> str:
+    """Normalize superficial syntax while preserving executable semantics."""
+
+    action = str(action).strip()
+    canonical = _canonicalize_action_call(action)
+    if canonical:
+        return canonical
+    action = _SPACE_RE.sub(" ", action)
+    action = re.sub(r"\s*\(\s*", "(", action)
+    action = re.sub(r"\s*,\s*", ", ", action)
+    action = re.sub(r"\s*=\s*", "=", action)
+    action = re.sub(r"\s*\)\s*$", ")", action)
+    return action
+
+
+def _canonicalize_action_call(action: str) -> str | None:
+    """Canonicalize Python-like BrowserGym calls such as click("12").
+
+    Exact matching should be semantic at the action-call level. Quote style and
+    harmless whitespace are not meaningful differences for executable actions.
+    """
+
+    signature = _action_signature(action)
+    if signature is None:
+        return None
+    fn, args, kwargs = signature
+    rendered_args = [repr(arg) for arg in args]
+    rendered_args.extend(f"{key}={value!r}" for key, value in kwargs)
+    return f"{fn}({', '.join(rendered_args)})"
+
+
+_FN_ALIASES = {
+    "type": "fill",
+    "select": "select_option",
+    "keyboard_press": "press",
+    "hotkey": "press",
+}
+
+
+def _action_signature(action: str) -> tuple[str, tuple[str, ...], tuple[tuple[str, str], ...]] | None:
+    try:
+        node = ast.parse(str(action).strip(), mode="eval").body
+    except Exception:
+        return None
+    if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+        return None
+
+    fn = _FN_ALIASES.get(node.func.id, node.func.id)
+    args = tuple(_literal_arg(arg) for arg in node.args)
+    kwargs = tuple(sorted((kw.arg or "", _literal_arg(kw.value)) for kw in node.keywords))
+    return fn, args, kwargs
+
+
+def _literal_arg(node: ast.AST) -> str:
+    try:
+        value = ast.literal_eval(node)
+    except Exception:
+        try:
+            value = ast.unparse(node)
+        except Exception:
+            value = ""
+    return str(value)
+
+
+def _fallback_action_calls(text: str) -> List[str]:
+    return [m.group(0) for m in _ACTION_CALL_RE.finditer(text)]

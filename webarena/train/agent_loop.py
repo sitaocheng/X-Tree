@@ -14,7 +14,7 @@ from uuid import uuid4
 from reward import is_terminal, node_depth, node_reward, step_match
 from verl.experimental.agent_loop.agent_loop import AgentLoopBase, AgentLoopMetrics, AgentLoopOutput, register
 from verl.utils.profiler import simple_timer
-from xtree.training.reward import extract_actions, normalize_action
+from xtree.envs.webarena_env import canonical_action, extract_actions
 
 ACTION_MAX_TOKENS = 192
 _FALLBACK = "{\"thought\":\"no action\",\"action\":\"noop()\"}"
@@ -49,7 +49,7 @@ class XTreeOfflineAgentLoop(AgentLoopBase):
     async def run(self, sampling_params: dict[str, Any], **kwargs) -> AgentLoopOutput:
         raw_prompt = _to_py(kwargs.get("raw_prompt")) or []
         extra_info = _to_py(kwargs.get("extra_info")) or {}
-        expected = [normalize_action(a) for a in extra_info.get("expected_actions") or []]
+        expected = [canonical_action(a) for a in extra_info.get("expected_actions") or []]
         expected = expected[: int(extra_info.get("horizon") or len(expected) or 1)]
         observations = extra_info.get("gold_observation_messages") or []
 

@@ -1,6 +1,6 @@
 """Synthetic web-form trajectories for offline testing.
 
-These let the whole mining pipeline (canonicalize -> BPE -> parameterize ->
+These let the whole mining pipeline (canonicalize -> X-Score merging -> parameterize ->
 purpose -> library) be exercised with NO browser, NO GPU, NO network. The
 generator deliberately plants recurring sub-routines (a login routine, a
 search routine, a checkbox routine) so the miner has real structure to find.
@@ -45,7 +45,7 @@ def _search_steps(query: str) -> List[Step]:
     ]
 
 
-# recurring sub-routine: tick two checkboxes then click OK
+# recurring sub-routine: tick two checkboxes, then click Submit
 def _checkbox_steps(a: str, b: str) -> List[Step]:
     return [
         _step(Action("click", _t("input", input_type="checkbox", near_label=a), {}),

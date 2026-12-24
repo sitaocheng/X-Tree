@@ -1,6 +1,6 @@
 #!/bin/bash
 # Evaluate a merged HF model: 512 test episodes per seed (4 x 128), seeds 123/456/789, temperature 0.4.
-# Usage: CKPT=<hf model dir> SCALE=1.5b|3b|7b bash webshop/scripts/run_eval.sh
+# Usage: CKPT=<merged HF model dir or Hub id> SCALE=1.5b|3b|7b bash webshop/scripts/run_eval.sh
 # Env: VERL_ROOT, DATA_DIR, OUTPUT_DIR. Success and graded score are printed as val metrics.
 set -euo pipefail
 : "${VERL_ROOT:?}" "${DATA_DIR:?}" "${OUTPUT_DIR:?}" "${CKPT:?}"

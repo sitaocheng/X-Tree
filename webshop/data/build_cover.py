@@ -2,7 +2,7 @@
 
 Pool: successful corpus trajectories. Stage A is a greedy set cover of the
 product categories and the tree's primitive actions; stage B fills to the
-target size round-robin over categories (seed 0).
+target size from the least-filled category, in a seeded random order (seed 0).
 
     python webshop/data/build_cover.py --corpus $DATA_DIR/webshop_eto_train.jsonl \
         --out $DATA_DIR/cover500_ids.json

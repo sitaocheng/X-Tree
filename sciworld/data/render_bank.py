@@ -6,7 +6,7 @@
     <out>/skill_mapping.json   {skill_files, task_to_skill, task_keywords}
 
 The teacher sees general_skills plus the file of the first family whose keywords all occur
-in the task line. The corpus is all-expert, so each chain shows its support and depth.
+in the task line. Each chain line shows its node id, depth and support (expert episodes that run it).
 
     python sciworld/data/render_bank.py --out $DATA_DIR/bank
 """
@@ -120,8 +120,10 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    nodes = [n for n in json.load(open(a.tree))["nodes"] if n["level"] >= 1]
-    trajs = [json.loads(line) for line in open(a.corpus)]
+    with open(a.tree) as f:
+        nodes = [n for n in json.load(f)["nodes"] if n["level"] >= 1]
+    with open(a.corpus) as f:
+        trajs = [json.loads(line) for line in f]
     n_succ = sum(1 for t in trajs if t.get("success"))
     episodes = [episode_actions(t) for t in trajs]
     fam_of = [t["task_family"] for t in trajs]

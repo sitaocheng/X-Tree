@@ -5,11 +5,13 @@
 
 R_outcome is verl-agent's WebShop reward (10 for a win, else 0), win_frac_g is
 the win fraction of the episode's GRPO group, and b is the X-Tree node bonus
-(scorer.py). Groups that win often receive no bonus. Called from
-rollout_loop.multi_turn_loop on training rollouts only.
+(scorer.py). A group whose win fraction reaches wref receives no bonus. Called from
+TrajectoryCollector.vanilla_multi_turn_loop (patches/verl_agent.patch) on training rollouts only.
 """
 
 import numpy as np
+
+from xtree.rlvr import adaptive_weight
 
 from .scorer import XTreeScorer
 
@@ -77,10 +79,7 @@ def apply_xtree_reward(cfg, episode_rewards, uid_batch, total_batch_list, total_
     rewards = np.asarray(episode_rewards, dtype=np.float32).copy()
     n = len(rewards)
     won = rewards >= WON_REWARD - 1e-6
-    lam = np.zeros(n, dtype=np.float32)
-    for uid in set(uid_batch):
-        idx = np.array([i for i in range(n) if uid_batch[i] == uid])
-        lam[idx] = l0 * float(np.clip(1.0 - float(won[idx].mean()) / wref, 0.0, 1.0))
+    lam = np.asarray(adaptive_weight(won, uid_batch, l0, wref), dtype=np.float32)
 
     bonus = np.zeros(n, dtype=np.float32)
     for i in range(n):

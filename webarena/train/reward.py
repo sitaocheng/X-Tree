@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Tuple
 
-from xtree.training.reward import action_matches
+from xtree.envs.webarena_env import action_matches
 
 ALPHA = 0.3            # weight of full-node completion
 GAMMA = 0.5            # extra completion credit per tree depth

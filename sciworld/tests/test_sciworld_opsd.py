@@ -17,10 +17,10 @@ def test_gate_and_gradient():
     gate = torch.sigmoid(5.0 * (teacher - student.detach() - 0.1))
     assert torch.allclose(loss, (gate * (teacher - student) * mask).sum() / mask.sum())
     (grad,) = torch.autograd.grad(loss, student)
-    assert torch.allclose(grad, -gate * mask / mask.sum())  # the gate carries no gradient
+    assert torch.allclose(grad, -gate * mask / mask.sum())  # the gate is detached
 
 
-def test_gate_deadband():
+def test_gate_threshold_tau():
     student = torch.zeros(1, 3)
     teacher = torch.tensor([[0.05, 0.1, 1.0]])  # below, at, and above tau
     _, m = opsd.compute_opsd_loss(student, teacher, torch.ones(1, 3), gate_beta=5.0, gate_tau=0.1)

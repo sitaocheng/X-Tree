@@ -27,8 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from gobrowse import HF_DATASET, SuccessTrajectory, load_success_trajectories  # noqa: E402
 from xtree.config import load_config  # noqa: E402
-from xtree.training import mine_tree  # noqa: E402
-from xtree.training.curriculum import SYSTEM_PROMPT, render_action  # noqa: E402
+from xtree.envs.webarena_env import SYSTEM_PROMPT, normalize_action, render_action  # noqa: E402
+from xtree.pipeline import mine_tree  # noqa: E402
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "configs" / "gobrowse.yaml"
 
@@ -192,7 +192,7 @@ def node_prompt(t: SuccessTrajectory, start: int, horizon: int) -> List[Dict[str
     user = prompt[1]["content"] if len(prompt) > 1 else ""
     idx = user.find("# Next action")
     context = user[:idx] if idx >= 0 else user
-    # Wording kept verbatim from training so the released checkpoints match.
+    # This text is the prompt the released checkpoint was trained on ('BPE' is the miner's earlier name); keep it verbatim.
     user_content = (
         f"{context.rstrip()}\n\n"
         "# BPE curriculum target\n"
@@ -264,10 +264,7 @@ def sanitize_actions(actions: List[str]):
     """
     out = []
     for action in actions:
-        text = re.sub(r"\s+", " ", str(action).strip())
-        text = re.sub(r"\s*\(\s*", "(", text)
-        text = re.sub(r"\s*,\s*", ", ", text)
-        text = re.sub(r"\s*\)\s*$", ")", text)
+        text = normalize_action(action)
         if not _is_call(text):
             m = _BID_MALFORMED_RE.match(text)
             if not m:

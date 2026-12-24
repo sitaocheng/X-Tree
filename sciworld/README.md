@@ -17,12 +17,18 @@ skill bonus or OPSD with the X-Tree skill bank on RLVMR's ScienceWorld harness (
 2. SFT uses a separate environment with [verl](https://github.com/verl-project/verl) @ `257d4fa0` and flash-attn.
 3. Install this repository (`pip install -e .`) in both environments. Set `DATA_DIR`, `OUTPUT_DIR` and, optionally, `NUM_GPUS`.
 
+The patch sets the outcome reward of every run: 10 for an episode that reaches score 100, -1 for an episode
+that ends below 0 (an irreversible violation), and 0 otherwise. The logged success rate counts score 100.
+It also left-truncates prompts longer than `max_prompt_length`, and adds the X-Tree bonus (`reward_type=xtree`)
+and the OPSD teacher and loss (`algorithm.opsd.enable`).
+
 ## Run (from the repository root)
 
 ```bash
-# 0. Download AgentTraj-L to data/trajectories/raw_agenttrajl/ and build the corpus (2,120 trajectories)
+# 0. Build the corpus (2,120 trajectories); build_corpus.py downloads AgentTraj-L to data/trajectories/raw_agenttrajl/ if absent
 python sciworld/data/build_corpus.py
-# 1. Mine the tree (1,673 trajectories -> 80 skills) and render the OPSD bank
+# 1. Mine the tree from the 1,673 trajectories with fewer than 30 actions (80 nodes; rewrites the shipped
+#    data/xtree_tree.json) and render the OPSD bank
 python sciworld/data/mine_tree.py && python sciworld/data/render_bank.py --out $DATA_DIR/bank
 # 2. SFT warm start on 200 trajectories (verl environment); SCALE=1.5b|3b|7b
 python sciworld/data/build_sft.py --out $DATA_DIR/sft/train.parquet
@@ -40,10 +46,11 @@ CKPT=$OUTPUT_DIR/xtree_1.5b_g01_s0/global_step_100/actor MODEL_PATH=$OUTPUT_DIR/
 ```
 
 `data/xtree_tree.json` and `data/bank/` are the tree and bank used in the paper. Re-rendering
-reproduces every bank card; the retrieval keywords can differ where several words separate a family.
+reproduces every bank card. The retrieval keywords can differ where several words separate a family;
+both keyword sets route all 2,120 task lines to their own family.
 Tests: `RLVMR_DIR=$RLVMR_DIR pytest sciworld/tests` in the RLVMR environment.
 
-## OPSD as run in the paper
+## OPSD settings
 
 The trainer adds `0.01 * mean_t g_t * (log pi_teacher - log pi_student)` to the outcome-reward GRPO loss
 (`rlvmr_files/verl/trainer/ppo/opsd_utils.py`, `compute_opsd_loss`).
@@ -51,11 +58,16 @@ The trainer adds `0.01 * mean_t g_t * (log pi_teacher - log pi_student)` to the 
 - Gap and gate: `delta_t = log pi_teacher - log pi_student` and `g_t = sigmoid(5 * (delta_t - 0.1))`.
   The teacher log-probability and `g_t` are detached, so the gradient is `-0.01 * g_t * grad log pi_student`.
 - Teacher: the frozen reference policy (the SFT warm start) scores the student's own response with
-  `general_skills.md` and one family card prepended to the prompt. The response tokens are identical, so
+  `general_skills.md` and at most one family card prepended to the prompt (`general_skills.md` alone when
+  no family matches). The response tokens are identical, so
   the two log-probabilities align token for token.
 - Retrieval: the first family whose keywords all occur in the task line. Observations are not matched.
 - Identification families (`find_*`, `lifespan_*`, `measure_melting_point_*`, `test_conductivity*`,
-  `identify_life_stages*`): the task does not name the object to focus on, so the slotted `focus on <obj>`
+  `mendelian_genetics_*`, `identify_life_stages*`): the answer (which object, box or stage) depends on what
+  the agent observes, so the teacher cannot fill a slotted `focus on <obj>` step from the task line. These
   steps are removed from each chain when the card is loaded. The bank files on disk are unchanged.
+- Aggregation: token-mean over each update micro-batch. The paper runs used a micro-batch of 8 per GPU at
+  every scale, so `run_opsd.sh` sets `PPO_MICRO=8`. The micro-batch size changes the token weighting of the loss.
+- Bank: `run_opsd.sh` reads the shipped `data/bank`. Set `SKILLS_DIR` to use a re-rendered bank.
 - Reward: `REWARD_TYPE=meta` with `adv_estimator=grpo`. GRPO reads only the episode outcome; the RLVMR
   step rewards feed only RLVMR's own estimator, which OPSD does not use.

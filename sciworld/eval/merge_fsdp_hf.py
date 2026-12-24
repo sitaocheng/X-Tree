@@ -5,9 +5,13 @@ RLVMR's scripts/model_merger.py imports megatron; this keeps only its FSDP branc
  - world_size==1: the shard is a plain state_dict.
  - world_size>1 : DTensor shards are concatenated along their shard dim.
 
-    python merge_fsdp_hf.py --hf_model_path $SFT_MODEL --local_dir $CKPT/global_step_100/actor --target_dir $OUT
+    python merge_fsdp_hf.py --hf_model_path $SFT_MODEL --local_dir $OUTPUT_DIR/xtree_1.5b_g01_s0/global_step_100/actor --target_dir $OUT
 """
-import argparse, os, re, torch
+import argparse
+import os
+import re
+
+import torch
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 ap = argparse.ArgumentParser()
@@ -21,7 +25,8 @@ world_size = None
 for fn in os.listdir(args.local_dir):
     m = re.match(r"model_world_size_(\d+)_rank_0\.pt", fn)
     if m:
-        world_size = int(m.group(1)); break
+        world_size = int(m.group(1))
+        break
 assert world_size, f"no model_world_size_*_rank_0.pt in {args.local_dir}"
 os.makedirs(args.target_dir, exist_ok=True)
 print(f"[merge] base={args.hf_model_path} world_size={world_size}")
@@ -34,7 +39,7 @@ if world_size == 1:
     sd = load_rank(0)
     sd = {k: (v.to(torch.bfloat16) if torch.is_floating_point(v) else v) for k, v in sd.items()}
 else:
-    from torch.distributed._tensor import DTensor  # noqa
+    from torch.distributed._tensor import DTensor
     shards = [load_rank(r) for r in range(world_size)]
     keys = list(shards[0].keys())
     sd = {}

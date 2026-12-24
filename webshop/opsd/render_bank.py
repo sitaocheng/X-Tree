@@ -2,8 +2,8 @@
 
 One file per goal option type (color, size, ...) lists the tree nodes that
 select that option, with their corpus success rates; general_skills.md lists
-the option-free nodes. AgentOPSD retrieves a file when the instruction names
-its option type.
+the option-free nodes. AgentOPSD adds a file to the teacher prompt when one of its
+keywords (skill_mapping.json) occurs in the prompt.
 
     python webshop/opsd/render_bank.py
 """

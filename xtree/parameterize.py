@@ -185,9 +185,9 @@ class Parameterizer:
                 top_val, top_cnt = values.most_common(1)[0]
                 frac = top_cnt / total if total else 0.0
 
-                # 'label' slot: only promote/freeze if it actually carries info.
+                # Enough occurrences and one dominant value: freeze the slot; otherwise make it a parameter.
                 if confident and frac >= self.const_min_fraction:
-                    # constant -- but a constant 'label' is implicit in role, skip.
+                    # A constant label becomes the step label, not a const slot.
                     if slot_kind != "label":
                         step.const[slot_kind] = top_val
                     else:

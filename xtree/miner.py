@@ -43,12 +43,10 @@ class Symbol:
     level: int = 0                            # 0 for primitives
     children: Optional[Tuple[str, str]] = None  # (left_id, right_id) for merged
     # stats (filled during / after mining)
-    merge_count: int = 0                      # # adjacent occurrences merged by BPE
     support: int = 0                          # # contiguous occurrences in raw corpus
     success_support: int = 0                  # ... of which lie in successful episodes
     traj_support: int = 0                     # # distinct trajectories with >=1 occurrence
     families: Set[str] = field(default_factory=set)
-    merge_score: float = 0.0
     dl_gain: float = 0.0
     succ_rate: float = 0.0
     per_family_succ: Dict[str, float] = field(default_factory=dict)
@@ -67,9 +65,6 @@ class MineResult:
     corpus_meta: List[dict]                   # parallel: {task_id, task_family, success}
     merge_log: List[dict]                     # one record per accepted merge
     canon_trajs: List[CanonTrajectory]        # passthrough for the parameterizer
-
-    def skill_by_id(self, sid: str) -> Optional[Symbol]:
-        return self.symbols.get(sid)
 
 
 # ---------------------------------------------------------------------------
@@ -137,9 +132,7 @@ class XTreeMiner:
                 primitive_keys=sym_a.primitive_keys + sym_b.primitive_keys,
                 level=max(sym_a.level, sym_b.level) + 1,
                 children=(a, b),
-                merge_count=stats["freq"],
                 families=set(stats["families"]),
-                merge_score=stats["score"],
                 dl_gain=stats["dl_gain"],
                 succ_rate=stats["succ_rate"],
             )
@@ -198,8 +191,8 @@ class XTreeMiner:
         for seq, meta in zip(corpus, corpus_meta):
             is_succ = bool(meta["success"])
             fam = meta["task_family"]
-            # count non-overlapping adjacent pairs the way BPE will merge them:
-            # a left-to-right scan, skipping the next index after a hit.
+            # Count every adjacent pair, overlapping ones included;
+            # _replace_pair applies the non-overlapping merge.
             i = 0
             while i < len(seq) - 1:
                 pair = (seq[i], seq[i + 1])
@@ -207,8 +200,6 @@ class XTreeMiner:
                 if is_succ:
                     succ[pair] += 1
                 fams[pair].add(fam)
-                # do NOT skip: we want true adjacency counts; the greedy
-                # replacement step handles non-overlap at merge time.
                 i += 1
         stats: Dict[Tuple[str, str], dict] = {}
         for pair, f in freq.items():
@@ -332,9 +323,7 @@ class XTreeMiner:
                 fam: fam_succ.get(fam, 0) / cnt
                 for fam, cnt in fam_cnt.items()
             }
-            # Fraction of family occurrences where the skill spans the full trajectory.
-            # Low solo_rate means this is a sub-pattern inside a longer sequence →
-            # calling it standalone would leave the task incomplete.
+            # Fraction of a family's occurrences in which the node spans the whole trajectory.
             sk.per_family_solo = {
                 fam: fam_solo.get(fam, 0) / cnt
                 for fam, cnt in fam_cnt.items()

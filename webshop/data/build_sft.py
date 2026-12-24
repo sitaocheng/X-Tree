@@ -7,7 +7,7 @@ page text. Rows over --max-tokens are dropped and 5% are held out for val loss.
 
     python webshop/data/build_sft.py --corpus $DATA_DIR/webshop_eto_train.jsonl \
         --eto $DATA_DIR/webshop_sft.json --ids $DATA_DIR/cover500_ids.json \
-        --tokenizer $MODEL_PATH --out-dir $DATA_DIR/sft
+        --tokenizer $BASE_MODEL --out-dir $DATA_DIR/sft
 """
 
 import argparse

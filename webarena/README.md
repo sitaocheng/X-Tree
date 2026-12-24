@@ -1,7 +1,8 @@
 # X-Tree on WebArena
 
 Qwen2.5-7B-Instruct: SFT on half of the successful Go-Browse trajectories, then offline GRPO on the
-X-Tree nodes (levels 1-3) mined over all of them. Evaluation: the Go-Browse SolverAgent on 694 WebArena tasks.
+X-Tree nodes (levels 1-3) mined over all of them. Evaluation: the Go-Browse SolverAgent on the 694 deterministic WebArena tasks in `eval/task_ids.txt`
+(the 812 tasks without the 118 fuzzy-match tasks).
 
 ## Setup
 
@@ -30,8 +31,12 @@ bash webarena/eval/run_eval.sh
 
 `build_data.py` writes `sft_train.jsonl` (18,489 steps), `rl_train.parquet` (5,148 nodes: 3,515 / 1,249 / 384
 at levels 1 / 2 / 3) and `manifest.json` (its merge log equals `tests/reference_merge_log.json`).
-The node reward is in `train/reward.py`.
+The node reward is in `train/reward.py`; its docstring gives the formula, including the answer-F1 term of
+nodes that end with `send_msg_to_user`.
 Normalized SR also counts an exact-match task as solved when the normalized gold answer appears in the final message.
+The paper reports the mean of three evaluation passes: reset the sites and run `run_eval.sh` three times with
+different `OUTPUT_DIR`. Each script reads `OUTPUT_DIR` as its own output directory, so when you set it, pass
+`MODEL_PATH` to the next step.
 
 ## Tests
 

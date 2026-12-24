@@ -18,12 +18,10 @@ _STEP_TEMPLATES = {
     ("click", "button"): "click the {l} button",
     ("click", "link"): "click the {l} link",
     ("click", "checkbox"): "tick the {l} checkbox",
-    ("click", "input_checkbox"): "tick the {l} checkbox",
     ("click", "radio"): "select the {l} radio option",
     ("click", "tab"): "open the {l} tab",
     ("click", "dialog"): "interact with the dialog",
     ("click", "option"): "pick the {l} option",
-    ("select", "input_checkbox"): "select the {l} checkbox",
     ("type", "text_input"): "type {p} into the {l} field",
     ("select", "select"): "choose {p} from the {l} dropdown",
     ("key", "element"): "press the {p} key",
@@ -47,9 +45,7 @@ def _step_phrase(step: SkillStep) -> str:
         p = repr(step.const["option"])
     elif not p and "key" in step.const:
         p = repr(step.const["key"])
-    # When label is parametrized, use <param_name> to signal it's a variable,
-    # not a literal UI label. This prevents models from treating the slot name
-    # (e.g. "zahr") as a real checkbox label and calling skills with wrong args.
+    # A parameterized label renders as <param_name>, so the purpose marks it as a variable, not a UI label.
     if "label" in step.params:
         l = f"<{step.params['label']}>"
     else:
@@ -64,22 +60,6 @@ def rule_purpose(skill: ParameterizedSkill) -> str:
     steps = skill.steps
     if not steps:
         return skill.name
-
-    # Special case: skills whose steps are all the same checkbox action.
-    # E.g. select×4 input_checkbox → "Select 4 checkboxes by label"
-    # This avoids repeating placeholder names (xyzt0st × N) which hurts retrieval.
-    verbs = [s.verb for s in steps]
-    roles = [s.role for s in steps]
-    n = len(steps)
-    if n >= 2 and len(set(verbs)) == 1 and len(set(roles)) == 1:
-        v, r = verbs[0], roles[0]
-        if r == "input_checkbox":
-            action = "Select" if v == "select" else "Tick"
-            noun = f"checkbox{'es' if n > 1 else ''}"
-            body = f"{action} {n} {noun} by label"
-            if skill.parameters:
-                body += f"  [params: {', '.join(skill.param_names)}]"
-            return body
 
     phrases = [_step_phrase(s) for s in steps]
     body = phrases[0]

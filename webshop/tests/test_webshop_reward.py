@@ -46,7 +46,7 @@ def test_goal_options_buy_scores_node_weight(sc):
     assert sc.score(acts, GOAL) == pytest.approx(full)
 
 
-def test_option_recall_gate(sc):
+def test_option_recall_factor(sc):
     half = sc.score(["search[x]", ITEM, "click[small]", "click[buy now]"], GOAL)
     assert half == pytest.approx(0.5 * w("search<query>", "click<item>", "click<option-size>", "click<buy>"))
     assert sc.score(["search[x]", ITEM, "click[buy now]"], GOAL) == 0.0          # skips every option
@@ -55,18 +55,18 @@ def test_option_recall_gate(sc):
     assert no_opts == pytest.approx(w("search<query>", "click<item>", "click<buy>"))
 
 
-def test_progress_gate_skips_non_goal_options(sc):
+def test_only_goal_advancing_steps_pay(sc):
     acts = ["search[x]", ITEM, "click[teal]", "click[black]", "click[buy now]"]
     node = w("search<query>", "click<item>", "click<option>", "click<option-color>", "click<buy>")
     assert sc.score(acts, {"color": "black"}) == pytest.approx(node * 4 / 5)
 
 
-def test_novelty_gate_pays_each_node_once(sc):
+def test_each_node_pays_once(sc):
     acts = ["search[x]", ITEM, "click[small]", "click[black]", "click[buy now]"]
     assert sc.score(acts + acts, GOAL) == pytest.approx(sc.score(acts, GOAL) / 2)
 
 
-def test_require_available(sc):
+def test_clicks_off_the_page_become_noop(sc):
     acts = ["search[x]", ITEM, "click[small]", "click[black]", "click[buy now]"]
     real = sc.score(acts, GOAL, [True] * 5)
     assert real == sc.score(acts, GOAL)

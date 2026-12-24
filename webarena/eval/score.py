@@ -1,4 +1,4 @@
-"""Success rate over the 694-task set, official and normalized.
+"""Success rate over the 694 deterministic tasks (fuzzy-match tasks excluded), official and normalized.
 
     python webarena/eval/score.py results/xtree.jsonl
 

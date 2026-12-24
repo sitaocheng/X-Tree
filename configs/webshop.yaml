@@ -8,3 +8,6 @@ miner:
   max_skill_len: 8
   min_families: 1
   min_success_rate: 0.0
+parameterize:
+  const_min_fraction: 0.8
+  min_occurrences: 4

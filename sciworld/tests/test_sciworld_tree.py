@@ -47,7 +47,7 @@ def test_remining_reproduces_the_tree():
     mine = load("data/mine_tree.py", "mine_tree")
     from xtree.config import load_config
     from xtree.trajectory import load_trajectories
-    from xtree.training import mine_tree
+    from xtree.pipeline import mine_tree
 
     trajs = mine.select_trajectories(load_trajectories(CORPUS), 2120, 0)
     source, mr = mine_tree(trajs, dict(load_config(f"{ROOT}/configs/scienceworld.yaml")),

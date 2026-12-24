@@ -30,7 +30,7 @@ def test_tree_reproduces_reference():
     from build_data import DEFAULT_CONFIG
     from gobrowse import load_success_trajectories
     from xtree.config import load_config
-    from xtree.training import mine_tree
+    from xtree.pipeline import mine_tree
 
     cfg = load_config(str(DEFAULT_CONFIG))
     cfg["_verbose"] = False

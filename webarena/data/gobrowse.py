@@ -15,11 +15,11 @@ from typing import Any, Dict, Iterator, List, Optional, Tuple
 from xtree.envs.webarena_env import (
     ax_role_to_target,
     extract_goal,
+    normalize_action,
     parse_action_string,
     parse_ax_tree,
     site_from_user,
 )
-from xtree.training.curriculum import normalize_action
 from xtree.trajectory import Action, Step, Trajectory
 
 HF_DATASET = "apurvaga/go-browse-wa"

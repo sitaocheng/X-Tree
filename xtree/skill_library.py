@@ -95,7 +95,7 @@ def skill_from_dict(d: Dict[str, Any]) -> ParameterizedSkill:
 class SkillEntry:
     skill: ParameterizedSkill
     source: str = "bpe"            # every mined node
-    verified: bool = False         # kept for the JSON format of the shipped trees
+    verified: bool = False         # tree-format field; the miner sets it to False
     verify_note: str = ""
     extra: Dict[str, Any] = field(default_factory=dict)
 
@@ -165,21 +165,3 @@ class SkillLibrary:
         lib = cls(method=payload.get("method", "unknown"), meta=payload.get("meta", {}))
         lib.entries = [SkillEntry.from_dict(d) for d in payload.get("skills", [])]
         return lib
-
-    # -- summary -----------------------------------------------------------
-    def summary(self) -> Dict[str, Any]:
-        levels: Dict[int, int] = {}
-        for e in self.entries:
-            levels[e.skill.level] = levels.get(e.skill.level, 0) + 1
-        return {
-            "method": self.method,
-            "n_skills": len(self.entries),
-            "by_level": dict(sorted(levels.items())),
-            "n_verified": sum(1 for e in self.entries if e.verified),
-            "mean_n_steps": round(
-                sum(e.skill.n_steps for e in self.entries) / max(1, len(self.entries)), 2
-            ),
-            "mean_succ_rate": round(
-                sum(e.skill.succ_rate for e in self.entries) / max(1, len(self.entries)), 3
-            ),
-        }

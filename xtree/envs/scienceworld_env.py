@@ -1,7 +1,7 @@
 """ScienceWorld environment wrapper -> normalized observations / actions.
 
 This is the only module that imports scienceworld / py4j. Everything downstream
-(canonicalizer, miner, node data, eval) consumes the Action / Step / Trajectory schema.
+(canonicalizer, miner, RL bonus, eval) consumes the Action / Step / Trajectory schema.
 
 Tested against scienceworld 1.2.x. Key API facts baked in here:
   - ctor uses camelCase kwargs (``envStepLimit``); methods are snake_case.
@@ -19,12 +19,11 @@ Action parsing maps ScienceWorld command strings to a typed ``Action`` by a
 23-rule table (plus residual operators the engine requires:
 ``examine`` = look-at synonym, ``drop`` = put-down synonym, bare-integer
 disambiguation responses). Input is lowercased + whitespace-collapsed for
-*matching* only; argument substrings keep their original case so
-``render_command(parse(c), use_raw=False)`` reproduces ``c`` (whitespace-normalized).
+*matching* only; argument substrings keep their original case.
 
-BPE canonical keys are ``verb<tag>`` (tag = class_of(object), object numbers /
-containment qualifiers ignored for classification). This lets BPE find scientific
-sub-routines like [navigate<kitchen>, take<...>, focus<...>, activate<stove>]
+Canonical keys are ``verb<tag>`` (tag = class_of(object), object numbers /
+containment qualifiers ignored for classification). This lets the miner find scientific
+sub-routines like [navigate<kitchen>, take<instrument>, focus<instrument>, activate<device>]
 across episodes regardless of the specific substance / instrument instance.
 """
 
@@ -116,9 +115,9 @@ def simplifications_for(task_name: str, base: str = "easy") -> str:
 
 
 # ---------------------------------------------------------------------------
-# class_of(obj) — ordered keyword lexicon (~15 classes).
-# Only used to derive the canonical tag; never affects round-trip (render uses
-# the preserved argument text). Containment qualifiers are stripped first.
+# class_of(obj) — ordered keyword lexicon (9 classes; other objects keep their head noun).
+# Only used to derive the canonical tag; the Action keeps the original argument text.
+# Containment qualifiers are stripped first.
 # ---------------------------------------------------------------------------
 _QUALIFIER_RE = re.compile(r"\s+(?:containing|in|on)\s+")
 
@@ -170,7 +169,7 @@ def _strip_qualifier(text: str) -> str:
 
 
 def class_of(obj: str) -> str:
-    """Map an object phrase to a small closed set of classes.
+    """Map an object phrase to a lexicon class, or to its head noun.
 
     Numbers and containment qualifiers are ignored for classification; the
     remaining head noun is matched against an ordered keyword lexicon. Falls back
@@ -188,7 +187,7 @@ def class_of(obj: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Command string <-> Action (23-rule table)
+# Command string -> Action (23-rule table)
 # ---------------------------------------------------------------------------
 _INSTRUMENTS = ("thermometer", "stopwatch", "ruler")
 
@@ -196,6 +195,22 @@ _INSTRUMENTS = ("thermometer", "stopwatch", "ruler")
 def _norm(cmd: str) -> str:
     """Whitespace-collapse (case preserved)."""
     return " ".join(cmd.split())
+
+
+_SPACE_RE = re.compile(r"\s+")
+
+
+def normalize_command(cmd: str) -> str:
+    """Canonical command for tree matching: lowercase, single spaces, no wrapping quotes,
+    ``look`` -> ``look around``, ``goto X`` -> ``go to X``. ``wait1`` and ``wait`` stay
+    distinct (1 and 10 ticks). The tree miner and the RLVR bonus both use it."""
+    s = str(cmd).strip().strip("`\"'").strip()
+    s = _SPACE_RE.sub(" ", s.lower()).strip()
+    if s == "look":
+        return "look around"
+    if s.startswith("goto "):
+        return "go to " + s[len("goto "):]
+    return s
 
 
 def _split_last(low: str, orig: str, connectives: Tuple[str, ...]):
@@ -223,7 +238,7 @@ def _split_last(low: str, orig: str, connectives: Tuple[str, ...]):
 def parse_command(cmd: str) -> Action:
     """Parse a ScienceWorld command string into a typed ``Action``.
 
-    ``action.raw = {"action_str": <original cmd>}`` for verbatim replay/render.
+    ``action.raw = {"action_str": <original cmd>}`` for verbatim replay.
     Argument substrings keep original case; classification lowercases internally.
     """
     orig = _norm(cmd)
@@ -238,7 +253,7 @@ def parse_command(cmd: str) -> Action:
     if low.isdigit():
         return A("disambiguate", "choice", text=orig, choice=int(orig))
 
-    # -- exact, no-argument commands ---------------------------------------
+    # -- rules 11/12/15/16: look around, inventory, task, wait (no argument) -
     if low == "look around":
         return A("observe", "room")
     if low == "inventory":
@@ -374,75 +389,14 @@ def parse_command(cmd: str) -> Action:
              fallback=True)
 
 
-def render_command(action: Action, use_raw: bool = True) -> str:
-    """Inverse of ``parse_command``.
-
-    ``use_raw`` (default) returns ``action.raw["action_str"]`` verbatim when
-    present. Otherwise reconstructs the command from the typed representation.
-    """
-    if use_raw:
-        rawstr = (action.raw or {}).get("action_str")
-        if rawstr:
-            return rawstr
-
-    a = action.action_type
-    args = action.args or {}
-    tag = (action.target or {}).get("tag")
-    text = args.get("text", "")
-    option = args.get("option")
-
-    if a == "disambiguate":
-        return str(args.get("choice", text))
-    if a == "wait":
-        return "wait1" if args.get("duration") == 1 else "wait"
-    if a == "observe":
-        if tag == "room":
-            return "look around"
-        if tag == "inventory":
-            return "inventory"
-        if tag == "task":
-            return args.get("surface", "task")
-        if args.get("surface") == "examine":
-            return f"examine {text}"
-        if args.get("in_"):
-            return f"look in {text}"
-        return f"look at {text}"
-    if a == "focus":
-        return f"focus on {text}"
-    if a == "navigate":
-        return f"{'teleport to' if args.get('teleport') else 'go to'} {text}"
-    if a in ("open", "close", "activate", "deactivate", "mix", "read",
-             "disconnect", "eat", "flush"):
-        return f"{a} {text}"
-    if a == "take":
-        return f"pick up {text}"
-    if a == "put":
-        if option is not None:
-            return f"move {text} to {option}"
-        if args.get("surface") == "drop":
-            return f"drop {text}"
-        return f"put down {text}"
-    if a in ("pour", "dunk"):
-        conn = args.get("conn", "into")
-        return f"{a} {text} {conn} {option}"
-    if a in ("use", "measure"):
-        if option is not None:
-            return f"use {text} on {option}"
-        return f"use {text}"
-    if a == "connect":
-        return f"connect {text} to {option}"
-    # fallback render
-    return f"{a} {text}".strip()
-
-
 # ---------------------------------------------------------------------------
 # SciWorldEnv — persistent normalized wrapper
 # ---------------------------------------------------------------------------
 class SciWorldEnv:
     """Thin, normalized wrapper over a persistent upstream ScienceWorldEnv.
 
-    One JVM is created on first use and reused across episodes via ``load()``. Set ``_JAVA_OPTIONS=-Xmx1g`` in the process env before constructing
-    (callers/scripts do this).
+    One JVM is created on first use and reused across episodes via ``load()``.
+    ``_JAVA_OPTIONS`` defaults to ``-Xmx1g``.
 
     Usage
     -----
@@ -506,10 +460,7 @@ class SciWorldEnv:
         return self._obs(), float(reward), self._done
 
     def _obs(self) -> Dict[str, Any]:
-        """Normalized observation dict.
-
-        Downstream summarizers truncate ``observation`` to 600ch and pick keys.
-        """
+        """Normalized observation dict."""
         info = self._info
         return {
             "observation": self._obs_text,

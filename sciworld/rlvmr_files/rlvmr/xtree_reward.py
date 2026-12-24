@@ -1,7 +1,7 @@
 """X-Tree skill bonus for RLVMR ScienceWorld rollouts (reward_type=xtree).
 
-A mined node v fires on the turn where its grounded command tuple equals a suffix of the
-episode's executed commands. It pays b_v = 1 + gamma * d_v (d_v = node level) once per
+On each turn, only the longest mined node whose grounded command tuple equals a suffix of the
+episode's executed commands can fire. It pays b_v = 1 + gamma * d_v (d_v = node level) once per
 episode, only if the task score rose over the node's span. A node that contains an already
 rewarded node pays the difference between its b_v and the largest b_v rewarded inside it.
 An episode that stops early with a partial score forfeits its bonus.
@@ -14,28 +14,18 @@ episode its own g, so lambda_g = lambda0 after a loss and 0 after a win.
 """
 import json
 import re
-from collections import defaultdict
 
 import numpy as np
 import torch
 
+from xtree.envs.scienceworld_env import normalize_command  # same canonical form as the tree
+from xtree.rlvr import adaptive_weight
+
 ACTION_RE = re.compile(r"<action>(.*?)</action>", re.DOTALL)
-_SPACE_RE = re.compile(r"\s+")
 WIN_REWARD = 10.0
 MIN_NODE_LEN = 2  # single commands are primitives, not skills
 
 _TREES = {}
-
-
-def normalize_command(cmd):
-    """Same canonical form as normalize_sw_command in sciworld/data/mine_tree.py."""
-    s = str(cmd).strip().strip("`\"'").strip()
-    s = _SPACE_RE.sub(" ", s.lower()).strip()
-    if s == "look":
-        return "look around"
-    if s.startswith("goto "):
-        return "go to " + s[len("goto "):]
-    return s
 
 
 def load_tree(path):
@@ -94,11 +84,8 @@ def episode_bonus(trajectory, index, gamma=0.5, max_actions=30):
 
 def group_lambda(episode_rewards, groups, lambda0=0.75, w_ref=0.4):
     """Per-episode weight lambda_g, with w_g the win fraction of the episodes that share its id g."""
-    wins, tot = defaultdict(int), defaultdict(int)
-    for g, r in zip(groups, episode_rewards):
-        tot[g] += 1
-        wins[g] += int(r >= WIN_REWARD)
-    return np.array([lambda0 * min(1.0, max(0.0, 1.0 - (wins[g] / tot[g]) / w_ref)) for g in groups])
+    won = [r >= WIN_REWARD for r in episode_rewards]
+    return np.array(adaptive_weight(won, groups, lambda0, w_ref))
 
 
 def process_trajectory_xtree_rewards(trajectory_list, config, episode_rewards, groups):

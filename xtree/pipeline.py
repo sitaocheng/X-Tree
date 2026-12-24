@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from .miner import XTreeMiner, MineResult
 from .canonicalize import Canonicalizer
@@ -49,7 +49,7 @@ def mine_xtree(
     canon = Canonicalizer(label_max_tokens=cc.get("label_max_tokens", 3))
     canon_trajs = canon.transform(trajectories)
 
-    # P2 -- BPE miner
+    # P2 -- X-Score merging
     miner = XTreeMiner(
         max_skills=mc.get("max_skills", 60),
         min_frequency=mc.get("min_frequency", 4),
@@ -87,3 +87,24 @@ def mine_xtree(
         return lib, {"canon": canon, "canon_trajs": canon_trajs, "result": result,
                      "pskills": pskills}
     return lib
+
+
+def mine_tree(
+    trajectories: List[Trajectory],
+    cfg: Dict[str, Any],
+    *,
+    only_successful: bool = True,
+) -> Tuple[List[Trajectory], MineResult]:
+    """Mine one X-Tree over the trajectories (only the successful ones by default)."""
+
+    source_trajs = [t for t in trajectories if (t.success or not only_successful)]
+    if not source_trajs:
+        raise ValueError("no trajectories left after filtering; cannot mine a tree")
+
+    _lib, intermediate = mine_xtree(
+        source_trajs,
+        cfg,
+        return_intermediate=True,
+    )
+    result: MineResult = intermediate["result"]
+    return source_trajs, result
